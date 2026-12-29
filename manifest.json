@@ -1,0 +1,84 @@
+{
+  "id": "./",
+  "name": "Infantil 5 Años — Mundo de Profesiones",
+  "short_name": "Profesiones 5A",
+  "description": "App educativa interactiva de 12 juegos sobre las profesiones para Educación Infantil 5 Años con fotografías reales, música CC BY 4.0, Comecocos del Cartero, Super Aventura de la Astronauta y el Chef, Memoria Real 3D, ruleta con dictado por voz y evaluación LOMLOE.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0c4a6e",
+  "theme_color": "#0c4a6e",
+  "categories": ["education", "games", "kids"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-167.png",
+      "sizes": "167x167",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Comecocos del Cartero",
+      "short_name": "Cartero",
+      "description": "Reparte cartas y paquetes por la ciudad en el laberinto",
+      "url": "./index.html?game=2",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Super Aventura: Astronauta y Chef",
+      "short_name": "Super Oficios",
+      "description": "Aventura de plataformas tipo Mario y Sonic con oficios",
+      "url": "./index.html?game=4",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sumas y Restas del Piloto",
+      "short_name": "Sumas y Restas",
+      "description": "Practica sumas y restas visuales pilotando una avioneta",
+      "url": "./index.html?game=3",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

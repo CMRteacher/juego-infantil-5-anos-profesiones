@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Profesiones 5A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Profesiones 5A">
+<meta name="theme-color" content="#0c4a6e">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>Infantil 5 Años — Mundo de Profesiones (App Educativa)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --city-top: #0c4a6e;
+    --city-mid: #0284c7;
+    --city-low: #22d3ee;
+    --gold: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(180deg, #0c4a6e 0%, #0284c7 34%, #0ea5e9 64%, #38bdf8 86%, #fef3c7 100%);
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    header {
+      padding-top: calc(6px + env(safe-area-inset-top));
+      padding-left: calc(12px + env(safe-area-inset-left));
+      padding-right: calc(12px + env(safe-area-inset-right));
+    }
+    footer.ig-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  }
+
+  #ambientSkyCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  header, main, footer.ig-footer { position: relative; z-index: 2; }
+
+  @keyframes floatTitle3D {
+    0%, 100% { transform: perspective(700px) rotateX(8deg) rotateY(-6deg) translateY(0px); }
+    50% { transform: perspective(700px) rotateX(-6deg) rotateY(6deg) translateY(-5px); }
+  }
+  .title-3d {
+    font-family: 'Righteous', cursive; display: inline-block; color: #fef08a; letter-spacing: 1px;
+    text-shadow: 0 1px 0 #d97706, 0 2px 0 #b45309, 0 3px 0 #92400e, 0 4px 0 #78350f, 0 5px 0 #451a03, 0 8px 18px rgba(15,23,42,0.55), 0 0 24px rgba(253,224,71,0.5);
+    animation: floatTitle3D 4.2s ease-in-out infinite; transform-style: preserve-3d;
+  }
+  .title-3d-sm {
+    font-family: 'Righteous', cursive; display: inline-block; color: #fde047;
+    text-shadow: 0 1px 0 #d97706, 0 2px 0 #b45309, 0 3px 0 #78350f, 0 6px 14px rgba(15,23,42,0.55);
+    animation: floatTitle3D 5s ease-in-out infinite;
+  }
+
+  @keyframes floatAnime {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.75); opacity: 0; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeAwayItem {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(24px, -34px) scale(0.5); opacity: 0.2; }
+  }
+  .item-stay { display: inline-block; animation: floatAnime 2.2s infinite ease-in-out; }
+  .item-fade-away { display: inline-block; animation: fadeAwayItem 1.8s ease-out forwards; filter: grayscale(0.45); }
+
+  .anime-avatar-box {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #fde047, #f97316);
+    border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(245,158,11,0.55); animation: floatAnime 3s infinite ease-in-out;
+    overflow: hidden; flex-shrink: 0;
+  }
+
+  header {
+    background: rgba(10, 22, 52, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 3px solid #fbbf24; padding: 6px 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px;
+    position: sticky; top: 0; z-index: 100; width: 100%; min-height: 60px;
+    box-shadow: 0 6px 24px rgba(12, 74, 110, 0.45);
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+  .student-card {
+    display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.1);
+    border: 2px solid #fbbf24; padding: 4px 12px; border-radius: 18px; cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .student-card:hover { transform: scale(1.03); background: rgba(255,255,255,0.18); box-shadow: 0 0 18px rgba(251,191,36,0.45); }
+  .student-info .badge-sda {
+    background: linear-gradient(135deg, #fde047, #f59e0b); color: #0f172a;
+    font-weight: 800; font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; margin-right: 4px;
+  }
+  .student-info h1 { font-size: 0.88rem; color: #fff; margin-top: 1px; white-space: nowrap; }
+  .top-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+
+  /* Responsive fit for iPad (portrait & landscape): ZERO right-edge clipping */
+  @media (max-width: 1280px) {
+    header { padding: 6px 10px; justify-content: center; gap: 6px; }
+    .top-left { justify-content: center; }
+    .top-controls { justify-content: center; width: 100%; gap: 6px; }
+    .student-card { padding: 3px 10px; gap: 7px; }
+    .anime-avatar-box { width: 38px; height: 38px; }
+    .student-info h1 { font-size: 0.82rem; }
+    .btn-pill { padding: 6px 10px; font-size: 0.78rem; gap: 4px; white-space: nowrap; }
+    #voice-mode-select, #music-style-select { padding: 5px 9px !important; font-size: 0.78rem !important; }
+    .turn-pill { padding: 3px 9px; font-size: 0.62rem; }
+    .turn-pill strong { font-size: 0.82rem; }
+    .timer-pill { padding: 3px 9px; font-size: 0.92rem; }
+  }
+
+  /* FLOATING FULLSCREEN CORNER BUTTON */
+  #floating-fs-btn {
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 460; width: 44px; height: 44px; border-radius: 50%;
+    border: 2.5px solid #fef08a;
+    background: linear-gradient(135deg, rgba(14,165,233,0.92), rgba(37,99,235,0.95));
+    color: #fff; font-size: 1.25rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.55); transition: transform 0.18s, background 0.18s, opacity 0.18s; opacity: 0.92;
+  }
+  #floating-fs-btn:hover { transform: scale(1.1); opacity: 1; }
+  #floating-fs-btn:active { transform: scale(0.95); }
+
+  /* THEATER FULLSCREEN MODE — ZERO VERTICAL SCROLL */
+  html:has(body.theater-fullscreen), body.theater-fullscreen {
+    height: 100dvh !important; max-height: 100dvh !important; overflow: hidden !important;
+  }
+  body.theater-fullscreen header, body.theater-fullscreen footer.ig-footer { display: none !important; }
+  body.theater-fullscreen main {
+    max-width: 100vw;
+    padding: calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden;
+  }
+  body.theater-fullscreen #sec-stage.active, body.theater-fullscreen #sec-home.active, body.theater-fullscreen #sec-scores.active { height: 100%; max-height: 100%; overflow-y: auto; }
+  body.theater-fullscreen #sec-stage.active { overflow: hidden !important; }
+  body.theater-fullscreen .stage-box { border-radius: 14px; padding: 6px 12px calc(8px + env(safe-area-inset-bottom)); height: 100%; max-height: 100%; min-height: 0; overflow: hidden; justify-content: space-between; }
+  body.theater-fullscreen .stage-header { padding-bottom: 4px; margin-bottom: 4px; flex-shrink: 0; }
+  body.theater-fullscreen .stage-title { font-size: 1.15rem; }
+  body.theater-fullscreen .pdi-canvas { flex: 1 1 0; min-height: 120px; height: 100%; max-height: calc(100dvh - 185px); max-width: 100%; }
+  body.theater-fullscreen .dpad-center { flex-shrink: 0; margin: 4px auto 0; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  body.theater-fullscreen .dpad-btn { height: 44px; }
+
+  .btn-pill {
+    border: none; padding: 8px 14px; border-radius: 50px;
+    font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.86rem; color: #fff; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.16s cubic-bezier(.2,.8,.2,1), filter 0.16s, box-shadow 0.16s;
+  }
+  .btn-pill:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.1); }
+  .btn-pill:active { transform: translateY(1px) scale(0.98); }
+  .btn-menu { background: linear-gradient(135deg, #ff5e3a, #e11d48); border: 2px solid #fda4af; }
+  .btn-music { background: rgba(16,185,129,0.3); border: 2px solid #34d399; color: #d1fae5; }
+  .btn-roulette { background: linear-gradient(135deg, #a855f7, #ec4899); border: 2px solid #f9a8d4; }
+  .btn-scores { background: linear-gradient(135deg, #2563eb, #0284c7); border: 2px solid #7dd3fc; }
+  .btn-pause { background: linear-gradient(135deg, #fbbf24, #f59e0b); border: 2px solid #fef08a; color: #0f172a; }
+
+  .turn-pill { background: rgba(16,185,129,0.25); border: 2px solid #34d399; padding: 4px 11px; border-radius: 14px; display: flex; flex-direction: column; font-size: 0.64rem; color: #a7f3d0; }
+  .turn-pill strong { font-size: 0.9rem; color: #fff; }
+  .timer-pill { background: rgba(245,158,11,0.25); border: 2px solid #fbbf24; padding: 4px 12px; border-radius: 14px; font-family: 'Righteous', cursive; font-size: 1.05rem; color: #fef08a; display: none; align-items: center; gap: 6px; }
+  .timer-pill.active { display: inline-flex; }
+
+  main { flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 10px 18px 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .view-sec { display: none; width: 100%; flex: 1; flex-direction: column; align-items: center; justify-content: center; }
+  .view-sec.active { display: flex; }
+
+  .hero-banner { width: 100%; max-width: 1240px; text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .curiosity-banner {
+    width: 100%; max-width: 1120px;
+    background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(30,58,138,0.9));
+    backdrop-filter: blur(10px); border: 3px solid #fde047; border-radius: 22px; padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 10px 28px rgba(12,74,110,0.38);
+  }
+  .curiosity-text-wrap { flex: 1; min-width: 260px; text-align: left; display: flex; align-items: center; gap: 12px; }
+  .curiosity-emoji { font-size: 2.2rem; background: rgba(253,224,71,0.18); border: 2px solid #fde047; width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; max-width: 1280px; margin: 0 auto; padding: 6px; }
+  @media (max-width: 1024px) { .games-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) {
+    .games-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 4px; }
+    .menu-card { padding: 10px 8px; border-radius: 16px; }
+    .art-thumb { width: 84px; height: 84px; }
+    .menu-card h3 { font-size: 0.9rem; }
+    .menu-card p { font-size: 0.72rem; }
+    .stage-box { padding: 10px; border-radius: 16px; }
+    .stage-title { font-size: 1.08rem; }
+    .drawing-frame { width: 108px; height: 108px; }
+    .animal-name { font-size: 1.02rem; }
+    .word-btn { font-size: 1.3rem; padding: 12px 8px; }
+    .syl-slot { width: 72px; height: 62px; font-size: 1.6rem; }
+    .syl-tile { font-size: 1.5rem; padding: 10px 18px; }
+    .wheel-container { width: 225px; height: 225px; }
+    .dpad-btn { width: 60px; height: 46px; font-size: 1.45rem; }
+  }
+
+  .menu-card {
+    background: linear-gradient(160deg, rgba(15,29,64,0.92), rgba(11,22,48,0.95));
+    backdrop-filter: blur(8px); border: 3px solid rgba(255,255,255,0.45); border-radius: 24px;
+    padding: 13px 11px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    cursor: pointer; transition: transform 0.24s cubic-bezier(.2,.8,.2,1), border-color 0.24s, box-shadow 0.24s;
+    box-shadow: 0 10px 26px rgba(12,74,110,0.38); position: relative; overflow: hidden;
+  }
+  .menu-card:hover { transform: translateY(-7px) scale(1.03); border-color: #fde047; box-shadow: 0 16px 36px rgba(253,224,71,0.38); }
+  .menu-card.featured-card { border-color: #fbbf24; }
+  .menu-badge { position: absolute; top: 8px; right: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; box-shadow: 0 2px 8px rgba(239,68,68,0.45); z-index: 3; }
+
+  .art-thumb {
+    width: 112px; height: 112px; border-radius: 20px; border: 3px solid #38bdf8;
+    margin-bottom: 9px; overflow: hidden; background: #0f172a; padding: 4px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+  .art-thumb svg, .art-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 12px; }
+  .menu-card h3 { font-family: 'Righteous', cursive; font-size: 1.04rem; color: #fde047; margin-bottom: 4px; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.45); }
+  .menu-card p { font-size: 0.79rem; color: #e2e8f0; line-height: 1.25; }
+
+  .stage-box {
+    width: 100%; flex: 1; background: rgba(11,22,50,0.92); backdrop-filter: blur(12px);
+    border: 3.5px solid #fde047; border-radius: 26px; padding: 14px 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    position: relative; box-shadow: 0 14px 40px rgba(12,74,110,0.45);
+  }
+  .stage-header { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid rgba(255,255,255,0.14); padding-bottom: 9px; margin-bottom: 8px; }
+  .stage-title { font-size: 1.38rem; }
+
+  .pdi-canvas {
+    width: 100%; max-width: 1200px; height: clamp(190px, 41dvh, 420px); max-height: calc(100dvh - 260px);
+    background: #050814; border: 4px solid #fbbf24; border-radius: 20px; touch-action: none; cursor: pointer;
+    box-shadow: 0 0 26px rgba(251,191,36,0.32);
+  }
+  .dpad-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin: 6px auto 0; flex-shrink: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .dpad-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .dpad-btn {
+    width: 68px; height: 48px; border-radius: 16px;
+    background: linear-gradient(180deg, #38bdf8, #0284c7); border: 3px solid #bae6fd;
+    color: #fff; font-size: 1.55rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 0 #0369a1; display: flex; align-items: center; justify-content: center;
+    gap: 6px; white-space: nowrap; transition: transform 0.08s, box-shadow 0.08s, filter 0.08s; touch-action: none;
+  }
+  .dpad-btn:active, .dpad-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #0369a1; filter: brightness(1.18); }
+
+  .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 15px; width: 100%; max-width: 1180px; margin: auto 0; }
+  .animal-card {
+    background: linear-gradient(160deg, rgba(24,42,86,0.95), rgba(15,28,60,0.96));
+    border: 3px solid #38bdf8; border-radius: 22px; padding: 13px;
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    transition: transform 0.2s cubic-bezier(.2,.8,.2,1), border-color 0.2s, box-shadow 0.2s; animation: popIn 0.3s ease-out;
+  }
+  .animal-card:hover { transform: translateY(-5px) scale(1.03); border-color: #fde047; box-shadow: 0 10px 26px rgba(253,224,71,0.3); }
+  .animal-card.wrong { animation: shake 0.4s; border-color: #ef4444; background: rgba(185,28,28,0.5); }
+  .animal-card.correct { border-color: #10b981; background: rgba(16,185,129,0.38); transform: scale(1.05); box-shadow: 0 0 28px rgba(16,185,129,0.5); }
+
+  /* ALWAYS object-fit: contain so heads, helmets & tools are NEVER cropped! */
+  .drawing-frame {
+    width: 175px; height: 175px; border-radius: 20px; border: 3px solid #38bdf8;
+    overflow: hidden; background: #0f172a; margin-bottom: 8px; padding: 4px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  }
+  .drawing-frame svg, .drawing-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 14px; }
+  .animal-name { font-family: 'Righteous', cursive; font-size: 1.2rem; color: #fde047; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; }
+
+  .word-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; width: 100%; max-width: 1080px; margin: 10px 0; }
+  .word-btn {
+    background: linear-gradient(160deg, rgba(30,58,95,0.94), rgba(15,32,62,0.96));
+    border: 3px solid #38bdf8; border-radius: 20px; padding: 15px; color: #fde047;
+    font-family: 'Righteous', cursive; font-size: 1.55rem; cursor: pointer; text-align: center;
+    transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .word-btn small { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.02rem; color: #e2e8f0; margin-top: 4px; }
+  .word-btn:hover { border-color: #fde047; transform: translateY(-3px) scale(1.03); }
+  .word-btn.wrong { animation: shake 0.4s; background: #991b1b; border-color: #f87171; }
+  .word-btn.correct { background: #065f46; border-color: #34d399; transform: scale(1.05); }
+
+  .slots-wrap, .syls-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .syl-slot {
+    width: 104px; height: 78px; border: 3px dashed #38bdf8; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Righteous', cursive; font-size: 1.85rem; color: #fde047;
+    background: rgba(255,255,255,0.08); transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .syl-slot.filled { border-style: solid; border-color: #10b981; background: rgba(16,185,129,0.26); animation: popIn 0.28s ease-out; }
+  .syl-tile {
+    background: linear-gradient(180deg, #f59e0b, #d97706); border: 3px solid #fef08a; color: #fff;
+    font-family: 'Righteous', cursive; font-size: 1.8rem; padding: 12px 24px; border-radius: 16px;
+    cursor: pointer; box-shadow: 0 5px 0 #92400e; transition: transform 0.15s;
+  }
+  .syl-tile:hover { transform: translateY(-3px) scale(1.04); }
+  .syl-tile.wrong { animation: shake 0.4s; background: linear-gradient(180deg, #ef4444, #b91c1c) !important; border-color: #fca5a5 !important; }
+
+  /* 3D FLIP MEMORY CARDS (Juego 12) — object-fit: contain STRICT so pairs never crop! */
+  .memory-grid { display: grid; gap: 12px; width: 100%; max-width: 920px; margin: auto; }
+  .mem-card { perspective: 900px; height: 148px; cursor: pointer; }
+  .mem-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(.22,.85,.32,1); }
+  .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+  .mem-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .mem-back { background: linear-gradient(135deg, #f59e0b, #ea580c); border: 3px solid #fef08a; box-shadow: 0 6px 16px rgba(0,0,0,0.35); font-size: 2.8rem; }
+  .mem-front { transform: rotateY(180deg); background: #0f172a; border: 3px solid #38bdf8; padding: 5px; gap: 4px; }
+  .mem-card.matched .mem-front { border-color: #34d399; box-shadow: 0 0 22px rgba(52,211,153,0.55); }
+  .mem-front .mem-img-wrap { width: 100%; height: 106px; border-radius: 12px; overflow: hidden; background: #0b152c; display: flex; align-items: center; justify-content: center; padding: 3px; }
+  .mem-front .mem-img-wrap img, .mem-front .mem-img-wrap svg { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+  .mem-front span { font-family: 'Righteous'; font-size: 0.85rem; color: #fde047; }
+
+  /* MODALES */
+  .overlay-modal { display: none; position: fixed; inset: 0; background: rgba(5,12,30,0.88); backdrop-filter: blur(8px); z-index: 500; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; }
+  .overlay-modal.active { display: flex; }
+  .modal-card {
+    background: linear-gradient(160deg, #0f172a, #172554); border: 4px solid #fbbf24; border-radius: 28px;
+    padding: 20px; max-width: 1050px; width: 98%; display: flex; flex-direction: column; align-items: center;
+    gap: 10px; box-shadow: 0 0 46px rgba(251,191,36,0.45); max-height: 94vh; overflow-y: auto; animation: popIn 0.25s ease-out;
+  }
+
+  .students-sidebar-grid { display: grid; grid-template-columns: repeat(4, minmax(118px, 1fr)); gap: 5px; width: 100%; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.14); }
+  @media (max-width: 900px) { .students-sidebar-grid { grid-template-columns: repeat(3, minmax(120px, 1fr)); } }
+  @media (max-width: 760px) { .students-sidebar-grid { grid-template-columns: repeat(2, minmax(130px, 1fr)); } }
+  .student-badge-item { background: rgba(245,158,11,0.18); padding: 5px 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 600; color: #fde047; display: flex; align-items: center; justify-content: space-between; gap: 4px; border: 1.5px solid rgba(245,158,11,0.55); white-space: nowrap; }
+  .student-badge-item.participated { background: #02040a; color: #475569; border-color: #1e293b; text-decoration: line-through; font-weight: 400; }
+  .student-badge-item.active-gold { background: rgba(245,158,11,0.35); border-color: #fbbf24; color: #fff; font-weight: 800; text-decoration: none; }
+
+  .voice-roster-box { display: none; width: 100%; background: rgba(6,78,59,0.42); border: 2px solid #34d399; border-radius: 16px; padding: 12px; flex-direction: column; gap: 8px; text-align: left; }
+  .voice-roster-box.active { display: flex; }
+  .voice-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; background: rgba(15,23,42,0.55); padding: 8px; border-radius: 12px; }
+  .voice-chip { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .voice-chip button { background: rgba(255,255,255,0.22); border: none; color: #fff; width: 18px; height: 18px; border-radius: 50%; cursor: pointer; font-size: 0.72rem; font-weight: 800; }
+  @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); } 50% { box-shadow: 0 0 0 12px rgba(239,68,68,0); } }
+  .mic-recording { background: linear-gradient(135deg, #ef4444, #dc2626) !important; animation: micPulse 1.2s infinite; }
+
+  .wheel-container { position: relative; width: 252px; height: 252px; flex-shrink: 0; margin: 2px auto; }
+  .wheel-canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 32px rgba(245,158,11,0.55); background: #0f172a; }
+  .wheel-pointer { position: absolute; top: -14px; left: calc(50% - 17px); width: 0; height: 0; border-left: 17px solid transparent; border-right: 17px solid transparent; border-top: 34px solid #ef4444; z-index: 10; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65)); transform-origin: 50% 4px; transition: transform 0.06s ease-out; }
+  .wheel-pointer.kick { transform: rotate(-22deg); }
+
+  .score-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
+  .score-table th, .score-table td { padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left; }
+  .score-table th { background: rgba(37,99,235,0.4); color: #bae6fd; white-space: nowrap; }
+
+  .local-privacy-notice { width: 100%; background: rgba(245,158,11,0.16); border: 2px solid #fbbf24; border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; text-align: left; font-size: 0.86rem; color: #fef3c7; line-height: 1.38; }
+
+  @media print {
+    html, body { background: #ffffff !important; color: #0f172a !important; min-height: auto !important; }
+    #ambientSkyCanvas, #confettiCanvas, header, footer.ig-footer, #floating-fs-btn, .overlay-modal, .no-print { display: none !important; }
+    main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+    .stage-box { background: #ffffff !important; color: #0f172a !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+    .stage-header { display: none !important; }
+    .print-only-header { display: block !important; color: #0f172a !important; }
+    .local-privacy-notice { background: #fffbeb !important; color: #78350f !important; border: 1.5px solid #d97706 !important; font-size: 0.8rem !important; }
+    .eval-table th { background: #e2e8f0 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+    .eval-table td { color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+    .eval-table button { color: #0f172a !important; text-decoration: none !important; }
+    .eval-print-sheet small { color: #334155 !important; }
+  }
+
+  footer.ig-footer { width: 100%; background: rgba(10,22,52,0.92); backdrop-filter: blur(12px); border-top: 3px solid #fbbf24; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: auto; }
+  .ig-link-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff; font-weight: 700; font-size: 0.95rem; padding: 8px 18px; border-radius: 99px; background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: 2px solid #fef08a; box-shadow: 0 5px 18px rgba(220,39,67,0.4); transition: transform 0.18s, filter 0.18s; }
+  .ig-link-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.08); }
+  .ig-link-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  canvas#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+</style>
+</head>
+<body>
+
+<canvas id="ambientSkyCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- MODAL DE PAUSA -->
+<div id="pause-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:600px;">
+    <h2 class="title-3d" style="font-size:2.4rem;">⏸️ JUEGO EN PAUSA</h2>
+    <p style="font-size:1.2rem; color:#cbd5e1;">Momento para explicar esta profesión a la clase</p>
+    <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn-pill btn-pause" style="font-size:1.18rem; padding:12px 28px;" onclick="togglePause()">▶️ Reanudar</button>
+      <button class="btn-pill btn-menu" style="font-size:1.18rem; padding:12px 28px;" onclick="goHome()">🏠 Volver al Menú</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE RULETA CON DICTADO POR VOZ -->
+<div id="roulette-modal" class="overlay-modal">
+  <div class="modal-card">
+    <h2 class="title-3d-sm" style="font-size:1.75rem;">🎡 RULETA ESCOLAR · 5 AÑOS B</h2>
+    <div style="display:flex; gap:18px; width:100%; align-items:center; flex-wrap:wrap; justify-content:center;">
+      <div class="wheel-container">
+        <div id="wheel-pointer" class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" class="wheel-canvas" width="252" height="252"></canvas>
+      </div>
+      <div style="flex:1; min-width:min(100%, 310px); width:100%; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <p style="font-size:0.92rem; color:#fde047; font-weight:700; text-align:left;">✨ Participantes (🌟 = Pendiente / ⚫ = Ya salió):</p>
+          <div id="custom-roster-editor" style="display:none; gap:6px; flex-wrap:wrap;">
+            <button id="btn-toggle-voice-dict" class="btn-pill btn-roulette" style="font-size:0.8rem; padding:5px 12px;" onclick="toggleVoiceDictationPanel()">🎤 Dictar por Voz</button>
+            <button class="btn-pill btn-scores" style="font-size:0.8rem; padding:5px 12px;" onclick="editCustomRoster()">✏️ Escribir Nombres</button>
+          </div>
+        </div>
+
+        <div id="voice-roster-box" class="voice-roster-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:0.9rem; font-weight:700; color:#a7f3d0;">🎤 Pulsa el micrófono y di los nombres de tu clase (uno a uno o seguidos):</span>
+            <button id="btn-mic-listen" class="btn-pill btn-music" style="font-size:0.85rem; padding:6px 14px;" onclick="toggleSpeechDictation()">🎙️ Empezar a Dictar</button>
+          </div>
+          <div id="voice-live-status" style="font-size:0.82rem; color:#fde047;">Ejemplo: «Ana, Lucas, Sofía, Mateo...»</div>
+          <div id="voice-chips" class="voice-chips"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="btn-pill" style="background:#475569; font-size:0.78rem; padding:5px 11px;" onclick="clearDictatedNames()">🧹 Vaciar</button>
+            <button class="btn-pill btn-pause" style="font-size:0.82rem; padding:6px 14px;" onclick="applyDictatedRoster()">✅ Guardar Lista en la Ruleta</button>
+          </div>
+        </div>
+
+        <div class="students-sidebar-grid" id="students-sidebar-list"></div>
+      </div>
+    </div>
+
+    <div id="wheel-winner-text" style="font-family:'Righteous'; font-size:1.45rem; color:#fde047; min-height:40px; margin-top:2px;">
+      ¡Gira la ruleta de colores para elegir participante!
+    </div>
+
+    <div id="wheel-action-buttons" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <button id="spin-btn" class="btn-pill btn-roulette" style="font-size:1.1rem; padding:10px 24px;" onclick="executeWheelSpin()">🎯 ¡Girar Ruleta!</button>
+      <button id="wheel-go-btn" class="btn-pill btn-menu" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="closeRouletteAndStart()">🚀 Empezar Juego</button>
+      <button id="wheel-retry-btn" class="btn-pill btn-pause" style="font-size:1.1rem; padding:10px 22px; display:none;" onclick="openRouletteModal()">🔄 Repetir Tirada</button>
+      <button id="wheel-menu-btn" class="btn-pill btn-scores" style="font-size:1.1rem; padding:10px 22px; display:inline-flex;" onclick="stopSpeechDictation(); document.getElementById('roulette-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+    </div>
+    <div style="margin-top: 2px;">
+      <button class="btn-pill" style="background:#475569; font-size:0.82rem;" onclick="resetRoulettePool()">🔄 Reiniciar Ruleta Completa</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE SELECCIÓN DE TIEMPO -->
+<div id="time-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:680px;">
+    <h2 id="time-modal-title" class="title-3d-sm" style="font-size:1.95rem;">⏱️ Elige el Tiempo de Juego</h2>
+    <p style="font-size:1.12rem; color:#cbd5e1;">¿Cuánto tiempo jugará cada pequeño/a profesional?</p>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+      <button class="btn-pill btn-scores" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(45)">⚡ 45 Segundos</button>
+      <button class="btn-pill btn-pause" style="font-size:1.22rem; padding:13px 26px;" onclick="confirmStartGame(60)">⏰ 1 Minuto</button>
+      <button class="btn-pill btn-roulette" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(120)">🌟 2 Minutos</button>
+      <button class="btn-pill btn-music" style="font-size:1.18rem; padding:13px 22px;" onclick="confirmStartGame(0)">♾️ Sin Límite</button>
+    </div>
+    <button class="btn-pill btn-menu" style="font-size:1.02rem; padding:10px 24px; margin-top:6px;" onclick="document.getElementById('time-modal').classList.remove('active'); goHome();">🏠 Volver al Menú</button>
+  </div>
+</div>
+
+<!-- MODAL DE FIN DE TIEMPO -->
+<div id="gameover-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:650px;">
+    <h2 id="gameover-title" class="title-3d" style="font-size:2.2rem;">⏰ ¡TIEMPO TERMINADO!</h2>
+    <div id="gameover-stats" style="font-size:1.3rem; color:#fff; line-height:1.6; background:rgba(255,255,255,0.08); padding:18px 25px; border-radius:20px; border:2px solid #38bdf8; width:100%;">Gran trabajo</div>
+    <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+      <button id="gameover-roulette-btn" class="btn-pill btn-roulette" style="font-size:1.18rem; padding:13px 24px; display:none; box-shadow:0 0 20px rgba(236,72,153,0.6);" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome(); openRouletteModal(activeRouletteMode);">🎯 Girar Ruleta (Siguiente Niño/a)</button>
+      <button class="btn-pill btn-scores" style="font-size:1.15rem; padding:12px 24px;" onclick="document.getElementById('gameover-modal').classList.remove('active'); confirmStartGame(lastSelectedSeconds);">🔄 Jugar Otra Vez</button>
+      <button class="btn-pill btn-menu" style="font-size:1.15rem; padding:12px 24px;" onclick="startedFromRoulette = false; document.getElementById('gameover-modal').classList.remove('active'); goHome();">🏠 Menú Principal</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE INSTALACIÓN PWA -->
+<div id="pwa-install-modal" class="overlay-modal">
+  <div class="modal-card" style="max-width:600px;">
+    <img src="icon-180.png" alt="Icono Profesiones 5 Años" style="width:92px; height:92px; border-radius:22px; border:3px solid #fde047; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+    <h2 class="title-3d-sm" style="font-size:1.85rem;">📲 Instalar como App</h2>
+    <p id="pwa-install-subtitle" style="font-size:1.08rem; color:#bae6fd; line-height:1.4;">
+      ¡Instala <strong>Mundo de Profesiones 5 Años</strong> en tu iPad, iPhone o Android para jugar a pantalla completa y sin conexión!
+    </p>
+    <div id="pwa-install-steps" style="width:100%; text-align:left; background:rgba(255,255,255,0.07); border:2px solid rgba(56,189,248,0.4); border-radius:18px; padding:14px 18px; display:flex; flex-direction:column; gap:10px; font-size:1.02rem; line-height:1.45;"></div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+      <button id="pwa-native-install-btn" class="btn-pill btn-pause" style="font-size:1.15rem; padding:12px 26px; display:none;" onclick="triggerNativePWAInstall()">✨ Instalar Ahora</button>
+      <button class="btn-pill btn-scores" style="font-size:1.08rem; padding:10px 24px;" onclick="document.getElementById('pwa-install-modal').classList.remove('active')">✅ ¡Entendido!</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="top-left">
+    <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+    <div class="student-card" onclick="playWelcomeSpeech()" title="Escuchar presentación y dato curioso">
+      <div class="anime-avatar-box">
+        <img src="icon-180.png" alt="Profesiones 5 Años" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="student-info">
+        <div><span class="badge-sda">INFANTIL 5 AÑOS</span><small style="color:#fde047; font-weight:700;">¡Toca aquí! 🔊</small></div>
+        <h1 class="title-3d-sm" style="font-size:0.94rem;">Mundo de Profesiones</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-controls">
+    <div id="timer-box" class="timer-pill">
+      ⏳ <span id="timer-label">01:00</span>
+      <button onclick="addExtraTime()" style="background:#f59e0b; color:#000; border:none; border-radius:8px; padding:2px 7px; font-weight:800; cursor:pointer; font-size:0.8rem;">+30s</button>
+    </div>
+    <button id="music-btn" class="btn-pill btn-music" onclick="toggleAmbience()">🎵 Música: OFF</button>
+    <select id="music-style-select" onchange="changeMusicStyle(this.value)" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.8rem; cursor:pointer; outline:none;">
+      <option value="ciudad">🏙️ Ciudad Alegre (MP3)</option>
+      <option value="taller">🛠️ Ritmo de Taller (MP3)</option>
+      <option value="oficios">🎷 Jazz de Oficios (MP3)</option>
+      <option value="fiesta">🎉 Fiesta Urbana (MP3)</option>
+    </select>
+    <select id="voice-mode-select" onchange="changeVoiceMode(this.value)" title="Elige voz real" style="background:#0f172a; color:#6ee7b7; border:2px solid #34d399; border-radius:50px; padding:6px 10px; font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; outline:none;">
+      <option value="chica">👩 Voz Chica</option>
+      <option value="chico">👨 Voz Chico</option>
+    </select>
+    <button class="btn-pill btn-roulette" onclick="openRouletteModal('aula')">🎯 Ruleta 5 Años B <span id="rem-count" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">24</span></button>
+    <button class="btn-pill" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6); border:2px solid #c4b5fd;" onclick="openRouletteModal('custom')">🎤 Otra Clase <span id="rem-count-custom" style="background:#facc15; color:#000; padding:1px 7px; border-radius:10px;">25</span></button>
+    <button class="btn-pill btn-scores" onclick="showScores()">📋 Evaluación</button>
+    <div class="turn-pill">
+      <span>TURNO DE</span>
+      <strong id="active-student-label">5 Años B</strong>
+    </div>
+    <button id="pwa-install-btn" class="btn-pill btn-pause" onclick="openPWAInstallModal()" title="Instalar como App en iPad, iPhone o Android">📲 Instalar</button>
+  </div>
+</header>
+
+<!-- BOTÓN PEQUEÑO FLOTANTE DE PANTALLA COMPLETA -->
+<button id="floating-fs-btn" onclick="toggleFullScreenApp()" title="Pantalla Completa" aria-label="Pantalla Completa">⛶</button>
+
+<main>
+  <section id="sec-home" class="view-sec active">
+    <div class="hero-banner">
+      <h2 class="title-3d" style="font-size:clamp(1.6rem, 3.1vw, 2.5rem);">🚒 INFANTIL 5 AÑOS · MUNDO DE PROFESIONES 🚀</h2>
+      <div class="curiosity-banner">
+        <div class="curiosity-text-wrap">
+          <div id="home-fact-icon" class="curiosity-emoji">🚒</div>
+          <div>
+            <div style="font-size:0.82rem; color:#fde047; font-weight:800; letter-spacing:0.6px; text-transform:uppercase;">💡 ¿Sabías qué? — Curiosidad de los Oficios</div>
+            <div id="home-fact-text" style="font-size:1.02rem; color:#f8fafc; font-weight:600; line-height:1.3;">
+              ¡Los bomberos se ponen todo su traje protector en menos de un minuto cuando suena la alarma de emergencia!
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn-pill btn-scores" onclick="speakHomeCuriosity()">🔊 Escuchar</button>
+          <button class="btn-pill btn-music" onclick="nextHomeCuriosity(true)">✨ Otro dato</button>
+          <button class="btn-pill btn-pause" onclick="playRandomSurpriseGame()">🎮 ¡A jugar!</button>
+        </div>
+      </div>
+    </div>
+    <div class="games-grid" id="main-grid"></div>
+  </section>
+
+  <section id="sec-scores" class="view-sec">
+    <div class="stage-box" style="justify-content:flex-start;">
+      <div class="stage-header no-print">
+        <div class="stage-title title-3d-sm">📋 Evaluación Curricular Infantil 5 Años (LOMLOE)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-pill" style="background:#475569;" onclick="clearStats()">🔄 Poner a Cero</button>
+          <button class="btn-pill btn-menu" onclick="goHome()">🏠 Volver</button>
+        </div>
+      </div>
+      <div id="eval-root" style="width:100%;"></div>
+    </div>
+  </section>
+
+  <section id="sec-stage" class="view-sec">
+    <div class="stage-box" id="stage-content"></div>
+  </section>
+</main>
+
+<!-- PIE DE PÁGINA CON INSTAGRAM Y COPYRIGHT -->
+<footer class="ig-footer">
+  <span style="color:#fde047; font-weight:700; font-size:0.98rem;">✨ ¡Síguenos para más aventuras de Infantil 5 Años!</span>
+  <a class="ig-link-btn" href="https://www.instagram.com/laprofeperdia/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span>Instagram @laprofeperdia</span>
+  </a>
+  <a class="ig-link-btn" style="background:linear-gradient(135deg,#0284c7,#7c3aed,#ec4899);" href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    <span>Instagram CEIP Muelle del Tinto</span>
+  </a>
+  <div style="width:100%; text-align:center; font-size:0.84rem; color:#cbd5e1; margin-top:4px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12);">
+    © 2026 <strong style="color:#fde047;">ProfeperdIA by Cris Méndez</strong> · Todos los derechos reservados · <span style="font-size:0.76rem; color:#94a3b8;">Música: Kevin MacLeod (incompetech.com · CC BY 4.0)</span>
+  </div>
+</footer>
+
+<script src="audio.js"></script>
+<script src="canvas-art.js"></script>
+<script>
+// ============================================================================
+// CIELO VIVO CON NUBES, SILUETA DE CIUDAD Y VEHÍCULOS DE PROFESIONES
+// ============================================================================
+(function initLivingCitySky() {
+  const c = document.getElementById("ambientSkyCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const KINDS = ["helicopter", "rocket", "plane", "balloon"];
+  let clouds = [], flyers = [], sparkles = [], spawnCooldown = 1.6;
+
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    clouds = Array.from({ length: 7 }, (_, i) => ({
+      x: (i / 7) * (c.width + 260) - 100, y: 70 + (i % 4) * (c.height * 0.16),
+      w: 75 + Math.random() * 55, spd: 10 + Math.random() * 14, alpha: 0.22 + Math.random() * 0.18
+    }));
+    sparkles = Array.from({ length: 24 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height * 0.8, r: Math.random() * 2 + 0.8, phase: Math.random() * Math.PI * 2 }));
+  }
+  resize(); window.addEventListener("resize", resize);
+
+  function spawnVehicle() {
+    const fromLeft = Math.random() < 0.5;
+    flyers.push({
+      x: fromLeft ? -70 : c.width + 70, y: 85 + Math.random() * (c.height * 0.52),
+      vx: (fromLeft ? 1 : -1) * (48 + Math.random() * 44), dir: fromLeft ? 1 : -1,
+      scale: 0.82 + Math.random() * 0.55, bobAmp: 8 + Math.random() * 12,
+      bobPhase: Math.random() * Math.PI * 2, kind: KINDS[Math.floor(Math.random() * KINDS.length)]
+    });
+  }
+
+  let t = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    const sunG = ctx.createRadialGradient(c.width * 0.88, 60, 15, c.width * 0.88, 60, 250);
+    sunG.addColorStop(0, "rgba(254,249,195,0.42)"); sunG.addColorStop(1, "rgba(254,249,195,0)");
+    ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(c.width * 0.88, 60, 250, 0, Math.PI * 2); ctx.fill();
+
+    clouds.forEach(cl => {
+      cl.x += cl.spd * dt; if (cl.x > c.width + 180) cl.x = -180;
+      ctx.fillStyle = `rgba(255,255,255,${cl.alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(cl.x, cl.y, cl.w, cl.w * 0.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(cl.x - cl.w * 0.38, cl.y - cl.w * 0.12, cl.w * 0.48, cl.w * 0.26, 0, 0, Math.PI * 2);
+      ctx.ellipse(cl.x + cl.w * 0.36, cl.y - cl.w * 0.08, cl.w * 0.5, cl.w * 0.24, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Subtle sunny skyline at the bottom
+    ctx.fillStyle = "rgba(12, 74, 110, 0.18)";
+    for (let x = 0; x < c.width; x += 66) {
+      const h = 42 + ((x * 37) % 72);
+      ctx.fillRect(x, c.height - h, 56, h);
+    }
+
+    sparkles.forEach(s => {
+      ctx.fillStyle = `rgba(254,249,195,${0.14 + 0.4 * Math.abs(Math.sin(t * 1.5 + s.phase))})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    spawnCooldown -= dt;
+    if (spawnCooldown <= 0 && flyers.length < 3) { spawnVehicle(); spawnCooldown = 4.0 + Math.random() * 4.5; }
+    for (let i = flyers.length - 1; i >= 0; i--) {
+      const b = flyers[i]; b.x += b.vx * dt;
+      RealCanvasArt.drawSkyFlyerVehicle(ctx, b.x, b.y + Math.sin(t * 2.0 + b.bobPhase) * b.bobAmp, b.scale, b.kind, t, b.dir);
+      if (b.x < -120 || b.x > c.width + 120) flyers.splice(i, 1);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ============================================================================
+// BANCO DE 36 ELEMENTOS: 30 PROFESIONES REALES + 6 INTRUSOS COTIDIANOS
+// ============================================================================
+const PROFESSIONS = {
+  bombero: { name: "BOMBERO", emoji: "🚒", bg: "#fee2e2", accent: "#dc2626", clue: "Apaga incendios con agua, lleva casco rojo y conduce un camión con sirena" },
+  medica: { name: "MÉDICA", emoji: "🩺", bg: "#dbeafe", accent: "#2563eb", clue: "Cuida nuestra salud en el hospital y escucha el corazón con el fonendoscopio" },
+  maestra: { name: "MAESTRA", emoji: "📚", bg: "#fef3c7", accent: "#d97706", clue: "Nos enseña a leer, contar, compartir y descubrir cosas nuevas en el colegio" },
+  policia: { name: "POLICÍA", emoji: "🚓", bg: "#e0e7ff", accent: "#3730a3", clue: "Protege la ciudad, dirige el tráfico y nos ayuda cuando estamos perdidos" },
+  cocinero: { name: "COCINERO", emoji: "👨‍🍳", bg: "#ffedd5", accent: "#ea580c", clue: "Prepara comidas ricas y sanas en el restaurante con su gorro blanco" },
+  astronauta: { name: "ASTRONAUTA", emoji: "🚀", bg: "#ede9fe", accent: "#6d28d9", clue: "Viaja en cohete al espacio para estudiar los planetas y las estrellas" },
+  veterinaria: { name: "VETERINARIA", emoji: "🐾", bg: "#dcfce7", accent: "#16a34a", clue: "Es la doctora de los animales: cura perros, gatos, conejos y aves" },
+  panadero: { name: "PANADERO", emoji: "🥖", bg: "#fef9c3", accent: "#ca8a04", clue: "Amasa harina y agua de madrugada para hornear pan calentito y bollos" },
+  agricultora: { name: "AGRICULTORA", emoji: "🚜", bg: "#ecfccb", accent: "#65a30d", clue: "Cuida el campo y cosecha frutas y verduras frescas usando el tractor" },
+  pintora: { name: "PINTORA", emoji: "🎨", bg: "#fce7f3", accent: "#db2777", clue: "Crea cuadros llenos de colores con pinceles, paleta y caballete" },
+  musico: { name: "MÚSICO", emoji: "🎻", bg: "#f3e8ff", accent: "#9333ea", clue: "Toca instrumentos como el violín, la guitarra o el piano para hacer canciones" },
+  carpintero: { name: "CARPINTERO", emoji: "🪚", bg: "#ffedd5", accent: "#9a3412", clue: "Trabaja la madera con sierra y martillo para fabricar mesas, sillas y puertas" },
+  dentista: { name: "DENTISTA", emoji: "🦷", bg: "#cffafe", accent: "#0891b2", clue: "Revisa y cuida nuestros dientes para que tengamos una sonrisa sana y brillante" },
+  jardinera: { name: "JARDINERA", emoji: "🌻", bg: "#dcfce7", accent: "#15803d", clue: "Planta flores, poda árboles y riega los parques para que estén verdes" },
+  piloto: { name: "PILOTO", emoji: "✈️", bg: "#e0f2fe", accent: "#0369a1", clue: "Conduce aviones por encima de las nubes para llevar viajeros lejos" },
+  peluquera: { name: "PELUQUERA", emoji: "✂️", bg: "#fae8ff", accent: "#a21caf", clue: "Corta, peina y arregla el cabello con tijeras, peine y secador" },
+  cartero: { name: "CARTERO", emoji: "📮", bg: "#fef9c3", accent: "#0284c7", clue: "Reparte cartas, postales y paquetes en todos los buzones de la ciudad" },
+  cientifica: { name: "CIENTÍFICA", emoji: "🔬", bg: "#e0f2fe", accent: "#0284c7", clue: "Investiga en el laboratorio con microscopio y probetas para hacer inventos" },
+  enfermera: { name: "ENFERMERA", emoji: "🩹", bg: "#dbeafe", accent: "#1d4ed8", clue: "Cuida a los enfermos con cariño, pone tiritas y ayuda en el centro de salud" },
+  albanil: { name: "ALBAÑIL", emoji: "🧱", bg: "#ffedd5", accent: "#c2410c", clue: "Construye casas, colegios y muros con ladrillos, cemento y casco de obra" },
+  electricista: { name: "ELECTRICISTA", emoji: "💡", bg: "#fef08a", accent: "#b45309", clue: "Arregla los cables y enchufes para que tengamos luz en casa y en la calle" },
+  fontanero: { name: "FONTANERO", emoji: "🔧", bg: "#e0f2fe", accent: "#0369a1", clue: "Repara las tuberías y los grifos para que salga el agua correctamente" },
+  mecanico: { name: "MECÁNICO", emoji: "⚙️", bg: "#e2e8f0", accent: "#334155", clue: "Arregla motores, ruedas y frenos de los coches en el taller" },
+  fotografa: { name: "FOTÓGRAFA", emoji: "📷", bg: "#f1f5f9", accent: "#475569", clue: "Captura momentos felices y paisajes bonitos usando su cámara de fotos" },
+  bibliotecaria: { name: "BIBLIOTECARIA", emoji: "📖", bg: "#fef3c7", accent: "#92400e", clue: "Ordena los cuentos y libros en la biblioteca y nos ayuda a elegir lecturas" },
+  pescador: { name: "PESCADOR", emoji: "🎣", bg: "#cffafe", accent: "#0e7490", clue: "Sale en barco al mar o al río con cañas y redes para pescar peces" },
+  pastora: { name: "PASTORA", emoji: "🐑", bg: "#ecfccb", accent: "#4d7c0f", clue: "Cuida a las ovejas y cabras en las praderas con ayuda de su perro" },
+  socorrista: { name: "SOCORRISTA", emoji: "🛟", bg: "#fee2e2", accent: "#b91c1c", clue: "Vigila las playas y piscinas para ayudar a quien lo necesite en el agua" },
+  arquitecta: { name: "ARQUITECTA", emoji: "📐", bg: "#e0e7ff", accent: "#4338ca", clue: "Dibuja los planos y diseña cómo serán los edificios, puentes y parques" },
+  barrendero: { name: "BARRENDERO", emoji: "🧹", bg: "#dcfce7", accent: "#047857", clue: "Limpia las calles y plazas con su escoba para mantener la ciudad brillante" },
+  // 6 Non-profession intruders for Game 8
+  manzana: { name: "MANZANA", emoji: "🍎", bg: "#fee2e2", accent: "#dc2626", clue: "Fruta roja y crujiente que crece en los árboles" },
+  pelota: { name: "PELOTA", emoji: "⚽", bg: "#dcfce7", accent: "#16a34a", clue: "Juguete redondo que usamos para jugar en el patio" },
+  silla: { name: "SILLA", emoji: "🪑", bg: "#ffedd5", accent: "#92400e", clue: "Mueble con cuatro patas donde nos sentamos" },
+  paraguas: { name: "PARAGUAS", emoji: "☂️", bg: "#e0f2fe", accent: "#0284c7", clue: "Objeto que abrimos cuando llueve para no mojarnos" },
+  bicicleta: { name: "BICICLETA", emoji: "🚲", bg: "#fef3c7", accent: "#d97706", clue: "Vehículo de dos ruedas que movemos dando pedales" },
+  flor: { name: "FLOR", emoji: "🌸", bg: "#fce7f3", accent: "#db2777", clue: "Planta de colores bonitos que crece en el jardín" }
+};
+
+function getItemFallbackSVG(key) {
+  const it = PROFESSIONS[key] || PROFESSIONS.bombero;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="200" height="200" rx="22" fill="${it.bg}"/>
+    <circle cx="100" cy="100" r="76" fill="#ffffff" stroke="${it.accent}" stroke-width="8"/>
+    <text x="100" y="122" font-size="82" text-anchor="middle" font-family="sans-serif">${it.emoji}</text>
+  </svg>`;
+}
+
+class Deck {
+  constructor(items) { this.source = [...items]; this.bag = []; }
+  next() {
+    if (this.bag.length === 0) {
+      this.bag = [...this.source];
+      for (let i = this.bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
+      }
+    }
+    return this.bag.pop();
+  }
+}
+
+// ============================================================================
+// CURIOSIDADES DE PRESENTACIÓN (PROFESIONES)
+// ============================================================================
+const HOME_CURIOSITIES = new Deck([
+  { icon: "🚒", key: "bombero", text: "¡Los bomberos se ponen todo su traje protector en menos de un minuto cuando suena la alarma!" },
+  { icon: "🚀", key: "astronauta", text: "¡En el espacio los astronautas flotan como si nadaran en el aire porque casi no hay gravedad!" },
+  { icon: "🩺", key: "medica", text: "¡El fonendoscopio que usan médicas y enfermeras les permite oír los latidos de nuestro corazón!" },
+  { icon: "🥖", key: "panadero", text: "¡Los panaderos se levantan antes de que salga el sol para que tengamos pan recién hecho por la mañana!" },
+  { icon: "🐾", key: "veterinaria", text: "¡Las veterinarias saben cómo revisar desde un diminuto hámster hasta un gran caballo o un elefante!" },
+  { icon: "🔬", key: "cientifica", text: "¡Con un microscopio, las científicas pueden ver cosas tan chiquititas que nuestros ojos no ven!" },
+  { icon: "📮", key: "cartero", text: "¡El código postal en el sobre ayuda al cartero a encontrar rápidamente cualquier calle del mundo!" },
+  { icon: "🎨", key: "pintora", text: "¡Mezclando solo rojo, amarillo y azul, los pintores pueden crear casi todos los colores del arcoíris!" },
+  { icon: "🦷", key: "dentista", text: "¡El dentista recuerda cepillar los dientes después de las comidas para mantener una sonrisa súper fuerte!" },
+  { icon: "🚜", key: "agricultora", text: "¡Gracias al trabajo diario de agricultores y agricultoras llegan frutas y verduras sanas a nuestra mesa!" }
+]);
+
+let currentHomeCuriosity = HOME_CURIOSITIES.next();
+function renderHomeCuriosity() {
+  const iconEl = document.getElementById("home-fact-icon");
+  const textEl = document.getElementById("home-fact-text");
+  if (iconEl) iconEl.innerText = currentHomeCuriosity.icon;
+  if (textEl) textEl.innerText = currentHomeCuriosity.text;
+}
+function nextHomeCuriosity(speakIt = false) {
+  currentHomeCuriosity = HOME_CURIOSITIES.next(); renderHomeCuriosity();
+  RealAudio.playProfessionSound(currentHomeCuriosity.key);
+  if (speakIt) speakSequential(`¿Sabías qué? ${currentHomeCuriosity.text}`);
+}
+function speakHomeCuriosity() {
+  RealAudio.playProfessionSound(currentHomeCuriosity.key);
+  speakSequential(`¿Sabías qué? ${currentHomeCuriosity.text} ¡Elige un juego y a divertirse!`);
+}
+function playWelcomeSpeech() {
+  currentHomeCuriosity = HOME_CURIOSITIES.next(); renderHomeCuriosity();
+  RealAudio.playProfessionSound(currentHomeCuriosity.key);
+  speakSequential(`¡Hola exploradores de Infantil 5 Años! ¿Sabías qué? ${currentHomeCuriosity.text} ¡Vamos a descubrir profesiones!`);
+}
+function playRandomSurpriseGame() {
+  RealAudio.init();
+  promptTimeAndOpen([2, 4, 3, 1, 12][Math.floor(Math.random() * 5)]);
+}
+
+// ============================================================================
+// ESTADO DEL AULA (5 AÑOS B) Y OTRA CLASE — CLAVES INDEPENDIENTES DE LA APP DE AVES
+// ============================================================================
+const AULA_CLASS_LIST = [
+  "Lara Fernández", "Lara Vázquez", "Minerva", "Iván", "Manuel", "Juan", "Fabio",
+  "Luca O.", "Lucas F.", "Jara", "Sergio V.", "Sergio A.", "Samuel", "Paulo",
+  "Chachita", "Adriana", "Sofía", "Amina", "Abby", "María Ruiz", "María V.", "Aarón", "Lucía", "Yanzhi"
+];
+
+let customClassList = JSON.parse(localStorage.getItem("profesiones5_custom_list_v1")) || Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
+let activeRouletteMode = "aula";
+let CLASS_LIST = [...AULA_CLASS_LIST];
+
+let statsAula = JSON.parse(localStorage.getItem("profesiones5_aula_stats_v1")) || {};
+AULA_CLASS_LIST.forEach(n => { if (!statsAula[n]) statsAula[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+
+let statsCustom = JSON.parse(localStorage.getItem("profesiones5_custom_stats_v1")) || {};
+customClassList.forEach(n => { if (!statsCustom[n]) statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+
+let stats = statsAula;
+function saveCurrentStats() {
+  if (activeRouletteMode === "aula") {
+    localStorage.setItem("profesiones5_aula_stats_v1", JSON.stringify(statsAula));
+  } else {
+    localStorage.setItem("profesiones5_custom_stats_v1", JSON.stringify(statsCustom));
+    localStorage.setItem("profesiones5_custom_list_v1", JSON.stringify(customClassList));
+  }
+}
+function updateRemainingBadges() {
+  const e1 = document.getElementById("rem-count");
+  const e2 = document.getElementById("rem-count-custom");
+  if (e1) e1.innerText = AULA_CLASS_LIST.filter(n => !statsAula[n] || !statsAula[n].participated).length;
+  if (e2) e2.innerText = customClassList.filter(n => !statsCustom[n] || !statsCustom[n].participated).length;
+}
+
+let activeStudent = "5 Años B";
+window.isGamePaused = false;
+let pendingGameId = 1, lastSelectedSeconds = 60, activeLoopId = null;
+let gameTimerInterval = null, timeRemaining = 0, currentHitsInGame = 0, currentTotalInGame = 0;
+
+function recordResult(hit) {
+  currentTotalInGame++;
+  if (hit) currentHitsInGame++;
+  if (!stats[activeStudent]) stats[activeStudent] = { turns: 1, hits: 0, total: 0, participated: true, byGame: {} };
+  if (!stats[activeStudent].byGame) stats[activeStudent].byGame = {};
+  if (!stats[activeStudent].byGame[pendingGameId]) stats[activeStudent].byGame[pendingGameId] = { hits: 0, total: 0 };
+  stats[activeStudent].total++; stats[activeStudent].byGame[pendingGameId].total++;
+  if (hit) { stats[activeStudent].hits++; stats[activeStudent].byGame[pendingGameId].hits++; }
+  if (CLASS_LIST.includes(activeStudent)) stats[activeStudent].participated = true;
+  saveCurrentStats(); updateRemainingBadges();
+}
+
+// ============================================================================
+// RULETA DE FERIA + DICTADO POR VOZ (SpeechRecognition es-ES)
+// ============================================================================
+let assignedGameFromWheel = null, currentWheelAngle = 0, startedFromRoulette = false, wheelLightTick = 0;
+const sliceColors = ["#ff4757","#2ed573","#ffa502","#38bdf8","#a855f7","#ff6b81","#10b981","#f59e0b","#3b82f6","#ec4899","#84cc16","#6366f1","#f97316","#ef4444","#14b8a6","#eab308","#0ea5e9","#c084fc","#fb7185","#22c55e","#facc15","#60a5fa","#f43f5e","#84cc16"];
+
+function openRouletteModal(mode) {
+  stopSpeechDictation();
+  if (mode) activeRouletteMode = mode;
+  const vBox = document.getElementById("voice-roster-box");
+  if (vBox) vBox.classList.remove("active");
+  if (activeRouletteMode === "aula") {
+    CLASS_LIST = [...AULA_CLASS_LIST]; stats = statsAula;
+    document.querySelector("#roulette-modal h2").innerText = "🎡 RULETA CLASE 5 AÑOS B (24 ALUMNOS)";
+    document.getElementById("custom-roster-editor").style.display = "none";
+  } else {
+    CLASS_LIST = [...customClassList]; stats = statsCustom;
+    document.querySelector("#roulette-modal h2").innerText = "🎤 RULETA OTRA CLASE (ESCRIBE O DICTA POR VOZ)";
+    document.getElementById("custom-roster-editor").style.display = "flex";
+  }
+  document.getElementById("roulette-modal").classList.add("active");
+  document.getElementById("spin-btn").style.display = "inline-flex";
+  document.getElementById("wheel-go-btn").style.display = "none";
+  document.getElementById("wheel-retry-btn").style.display = "none";
+  document.getElementById("wheel-menu-btn").style.display = "inline-flex";
+  document.getElementById("wheel-winner-text").innerText = "¡Gira la ruleta de colores para elegir participante!";
+  drawWheelCanvas(currentWheelAngle); renderStudentsSidebar();
+}
+
+function editCustomRoster() {
+  const input = prompt("Escribe hasta 25 nombres separados por comas (o deja vacío para usar números del 1 al 25):", customClassList.join(", "));
+  if (input !== null) {
+    const parts = input.split(",").map(s => s.trim()).filter(Boolean).slice(0, 25);
+    customClassList = parts.length > 0 ? parts : Array.from({ length: 25 }, (_, i) => `Nº ${i + 1}`);
+    statsCustom = {};
+    customClassList.forEach(n => { statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+    saveCurrentStats(); updateRemainingBadges(); openRouletteModal("custom");
+  }
+}
+
+let dictatedNames = [], speechRec = null, isDictating = false;
+function toggleVoiceDictationPanel() {
+  const box = document.getElementById("voice-roster-box"); if (!box) return;
+  const open = !box.classList.contains("active"); box.classList.toggle("active", open);
+  if (open) { dictatedNames = customClassList.filter(n => !/^Nº \d+$/.test(n)); renderDictatedChips(); }
+  else stopSpeechDictation();
+}
+function renderDictatedChips() {
+  const wrap = document.getElementById("voice-chips"); if (!wrap) return;
+  if (dictatedNames.length === 0) { wrap.innerHTML = `<span style="color:#94a3b8; font-size:0.84rem;">Todavía no hay nombres dictados... ¡Pulsa el micrófono y di los nombres!</span>`; return; }
+  wrap.innerHTML = dictatedNames.map((n, idx) => `<span class="voice-chip">${n}<button onclick="removeDictatedName(${idx})" title="Quitar">×</button></span>`).join("");
+}
+function removeDictatedName(idx) { dictatedNames.splice(idx, 1); renderDictatedChips(); }
+function clearDictatedNames() { dictatedNames = []; renderDictatedChips(); }
+function parseSpokenNames(transcript) {
+  return transcript.replace(/\s+y\s+/gi, ",").replace(/\s+e\s+/gi, ",").replace(/[.;:\n]/g, ",").split(/,|\s+/).map(w => w.trim()).filter(w => w.length >= 2).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+}
+function toggleSpeechDictation() {
+  if (isDictating) { stopSpeechDictation(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById("voice-live-status");
+  if (!SR) { if (statusEl) statusEl.innerText = "⚠️ Tu navegador no soporta dictado por voz (usa Chrome, Edge o Safari, o pulsa '✏️ Escribir Nombres')."; return; }
+  try {
+    speechRec = new SR(); speechRec.lang = "es-ES"; speechRec.continuous = true; speechRec.interimResults = true; isDictating = true;
+    const btn = document.getElementById("btn-mic-listen");
+    if (btn) { btn.innerText = "⏹️ Parar Dictado"; btn.classList.add("mic-recording"); }
+    if (statusEl) statusEl.innerText = "🔴 Escuchando... ¡Di los nombres de los alumnos en voz alta!";
+    speechRec.onresult = (event) => {
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        if (res.isFinal) {
+          parseSpokenNames(res[0].transcript).forEach(name => { if (dictatedNames.length < 25 && !dictatedNames.includes(name)) dictatedNames.push(name); });
+          renderDictatedChips(); RealAudio.playStepChime(dictatedNames.length);
+        } else interim += res[0].transcript;
+      }
+      if (statusEl) statusEl.innerText = interim ? `🎙️ Escuchando: "${interim}"` : `🔴 Escuchando... (${dictatedNames.length}/25 nombres)`;
+    };
+    speechRec.onerror = (ev) => { if (statusEl) statusEl.innerText = `⚠️ Micrófono: ${ev.error === "not-allowed" ? "permiso denegado" : ev.error}.`; stopSpeechDictation(); };
+    speechRec.onend = () => { if (isDictating) stopSpeechDictation(); };
+    speechRec.start();
+  } catch (e) { stopSpeechDictation(); }
+}
+function stopSpeechDictation() {
+  isDictating = false;
+  if (speechRec) { try { speechRec.stop(); } catch (e) {} speechRec = null; }
+  const btn = document.getElementById("btn-mic-listen");
+  if (btn) { btn.innerText = "🎙️ Empezar a Dictar"; btn.classList.remove("mic-recording"); }
+}
+function applyDictatedRoster() {
+  stopSpeechDictation();
+  if (dictatedNames.length === 0) { alert("Dicta al menos un nombre primero (o usa '✏️ Escribir Nombres')."); return; }
+  customClassList = [...dictatedNames.slice(0, 25)]; statsCustom = {};
+  customClassList.forEach(n => { statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false }; });
+  saveCurrentStats(); updateRemainingBadges(); RealAudio.playVictoryChime(); openRouletteModal("custom");
+}
+function renderStudentsSidebar() {
+  const container = document.getElementById("students-sidebar-list"); if (!container) return;
+  container.innerHTML = "";
+  CLASS_LIST.forEach(name => {
+    const st = stats[name], isP = st && st.participated, div = document.createElement("div");
+    div.className = `student-badge-item ${isP ? "participated" : ""} ${name === activeStudent && isP ? "active-gold" : ""}`;
+    div.innerHTML = `<span>${name}</span><span>${isP ? "⚫" : "🌟"}</span>`;
+    container.appendChild(div);
+  });
+}
+function drawWheelCanvas(angleInRad = 0) {
+  RealCanvasArt.drawCarnivalWheel(document.getElementById("wheelCanvas"), CLASS_LIST, stats, angleInRad, sliceColors, wheelLightTick);
+}
+function executeWheelSpin() {
+  stopSpeechDictation();
+  const spinBtn = document.getElementById("spin-btn"); spinBtn.style.display = "none";
+  const available = CLASS_LIST.filter(n => !stats[n] || !stats[n].participated);
+  if (available.length === 0) { alert("¡Todos los alumnos ya han participado! Pulsa 'Reiniciar Ruleta Completa'."); spinBtn.style.display = "inline-flex"; return; }
+  const chosenName = available[Math.floor(Math.random() * available.length)];
+  const winnerIdx = CLASS_LIST.indexOf(chosenName), sliceAngle = (Math.PI * 2) / CLASS_LIST.length;
+  const baseTarget = (3 * Math.PI / 2) - (winnerIdx + 0.5) * sliceAngle;
+  const startAngle = currentWheelAngle;
+  const finalAngle = startAngle + (Math.floor(Math.random() * 2) + 5) * (Math.PI * 2) + ((baseTarget - (startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+  const duration = 4000, startTime = performance.now();
+  let lastTickSlice = -1;
+  const pointerEl = document.getElementById("wheel-pointer");
+  function animate(now) {
+    const progress = Math.min(1, (now - startTime) / duration);
+    currentWheelAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - progress, 3.2));
+    const currentSlice = Math.floor((((3 * Math.PI / 2 - currentWheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / sliceAngle);
+    if (currentSlice !== lastTickSlice) {
+      wheelLightTick++; RealAudio.playRoulettePeg(1 - progress);
+      if (pointerEl) { pointerEl.classList.add("kick"); setTimeout(() => pointerEl.classList.remove("kick"), 55); }
+      lastTickSlice = currentSlice;
+    }
+    drawWheelCanvas(currentWheelAngle);
+    if (progress < 1) requestAnimationFrame(animate);
+    else {
+      activeStudent = chosenName; startedFromRoulette = true;
+      if (!stats[activeStudent]) stats[activeStudent] = { turns: 0, hits: 0, total: 0, participated: false };
+      stats[activeStudent].turns++; stats[activeStudent].participated = true;
+      saveCurrentStats(); updateRemainingBadges();
+      document.getElementById("active-student-label").innerText = activeStudent; renderStudentsSidebar();
+      assignedGameFromWheel = Math.floor(Math.random() * GAMES_INFO.length) + 1;
+      const gTitle = GAMES_INFO[assignedGameFromWheel - 1].title;
+      document.getElementById("wheel-winner-text").innerHTML = `🌟 ¡Le toca a <span style="color:#fde047;">${activeStudent}</span>!<br><small style="font-size:1.05rem; color:#38bdf8;">Juego: ${gTitle}</small>`;
+      soundBell(); speakSequential(`¡Le toca a ${activeStudent}! Te toca jugar a ${gTitle}. ¿Jugamos?`);
+      document.getElementById("wheel-go-btn").style.display = "inline-flex";
+      document.getElementById("wheel-retry-btn").style.display = "inline-flex";
+      document.getElementById("wheel-menu-btn").style.display = "inline-flex";
+    }
+  }
+  requestAnimationFrame(animate);
+}
+function closeRouletteAndStart() {
+  document.getElementById("roulette-modal").classList.remove("active");
+  if (assignedGameFromWheel) { startedFromRoulette = true; promptTimeAndOpen(assignedGameFromWheel); }
+}
+function resetRoulettePool() {
+  if (confirm("¿Deseas reiniciar la ruleta y permitir que todos los alumnos vuelvan a participar?")) {
+    CLASS_LIST.forEach(n => { if (stats[n]) stats[n].participated = false; });
+    saveCurrentStats(); updateRemainingBadges(); openRouletteModal();
+  }
+}
+
+// ============================================================================
+// AUDIO, SOLO 2 VOCES HUMANAS REALES (pitch 1.0) Y CONFETI
+// ============================================================================
+function soundBell() { RealAudio.playVictoryChime(); }
+function changeMusicStyle(style) { RealAudio.setStyle(style); }
+function startAmbienceIfNotActive() { RealAudio.startMusic(); }
+function toggleAmbience() { RealAudio.toggleMusic(); }
+
+let currentVoiceMode = localStorage.getItem("profesiones5_voice_mode_v1") || "chica";
+if (currentVoiceMode !== "chica" && currentVoiceMode !== "chico") currentVoiceMode = "chica";
+
+const ROBOTIC_VOICE_RE = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|espeak|festival|zarvox|trinoids|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|pipe organ|whisper|wobble|albert|fred|junior|kathy|ralph|bruce|compact|robot/i;
+const FEMALE_HUMAN_RE = /elvira|estrella|triana|abril|monica|mónica|marisol|paulina|paloma|lucia|lucía|sofia|sofía|dalia|elena|helena|laura|jimena|soledad|angelica|angélica|francisca|google español$/i;
+const MALE_HUMAN_RE = /alvaro|álvaro|jorge|arnau|dario|darío|saul|saúl|carlos|diego|juan|pablo|mateo|emilio|raul|raúl|tomas|tomás|manuel|antonio|enrique|male|hombre/i;
+
+function getCleanHumanSpanishVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  const all = window.speechSynthesis.getVoices() || [];
+  const spanish = all.filter(v => (v.lang || "").toLowerCase().startsWith("es"));
+  const humanOnly = spanish.filter(v => !ROBOTIC_VOICE_RE.test(v.name));
+  const pool = humanOnly.length > 0 ? humanOnly : spanish;
+  const score = (v) => {
+    const n = (v.name || "").toLowerCase(), l = (v.lang || "").toLowerCase();
+    let s = 0;
+    if (/natural|neural|online|siri|premium|enhanced|mejorad/i.test(n)) s += 140;
+    if (/google/i.test(n)) s += 110;
+    if (/elvira|alvaro|álvaro|estrella|monica|mónica|jorge|marisol|paulina/i.test(n)) s += 50;
+    if (l === "es-es" || l === "es_es") s += 40;
+    else if (l.startsWith("es-")) s += 15;
+    if (ROBOTIC_VOICE_RE.test(n)) s -= 400;
+    return s;
+  };
+  return [...pool].sort((a, b) => score(b) - score(a));
+}
+function populateHumanVoiceSelector() {
+  const sel = document.getElementById("voice-mode-select");
+  if (sel) sel.value = currentVoiceMode;
+}
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); populateHumanVoiceSelector(); };
+}
+function pickHumanVoiceConfig() {
+  const voices = getCleanHumanSpanishVoices();
+  if (voices.length === 0) return { voice: null, pitch: 1.0, rate: 0.96 };
+  const femaleVoices = voices.filter(v => FEMALE_HUMAN_RE.test(v.name) && !MALE_HUMAN_RE.test(v.name));
+  const maleVoices = voices.filter(v => MALE_HUMAN_RE.test(v.name));
+  if (currentVoiceMode === "chico") {
+    return { voice: maleVoices[0] || voices.find(v => v !== femaleVoices[0]) || voices[0], pitch: 1.0, rate: 0.96 };
+  }
+  return { voice: femaleVoices[0] || voices[0], pitch: 1.0, rate: 0.96 };
+}
+function changeVoiceMode(mode) {
+  currentVoiceMode = (mode === "chico") ? "chico" : "chica";
+  localStorage.setItem("profesiones5_voice_mode_v1", currentVoiceMode);
+  speakSequential(currentVoiceMode === "chico"
+    ? "¡Hola! Qué ganas de jugar y descubrir profesiones increíbles. ¿Empezamos?"
+    : "¡Hola! Qué alegría jugar contigo en Mundo de Profesiones. ¿Vamos allá?");
+}
+
+let activeSpeechToken = 0, currentGameSession = 0, isGameEnded = false;
+function cancelAllSpeech() {
+  activeSpeechToken++; RealAudio.setDucking(false);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+function cleanTextForHumanSpeech(txt) {
+  return String(txt || "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ").replace(/\s+/g, " ").trim();
+}
+function splitNaturalPhrases(txt) {
+  const cleaned = cleanTextForHumanSpeech(txt);
+  if (!cleaned) return [];
+  return (cleaned.match(/[^.!?]+[.!?]*/g) || [cleaned]).map(s => s.trim()).filter(Boolean);
+}
+function speakSequential(txt, callbackAfter) {
+  const myToken = ++activeSpeechToken, sessionAtStart = currentGameSession;
+  const phrases = splitNaturalPhrases(txt);
+  if (!("speechSynthesis" in window) || phrases.length === 0) {
+    if (callbackAfter) setTimeout(() => { if (myToken === activeSpeechToken && sessionAtStart === currentGameSession && !isGameEnded) callbackAfter(); }, 800);
+    return;
+  }
+  window.speechSynthesis.cancel(); RealAudio.setDucking(true);
+  const cfg = pickHumanVoiceConfig();
+  let idx = 0, allDone = false;
+  const finishAll = () => {
+    if (allDone) return; allDone = true;
+    if (myToken === activeSpeechToken) RealAudio.setDucking(false);
+    if (callbackAfter) setTimeout(() => { if (myToken === activeSpeechToken && sessionAtStart === currentGameSession && !isGameEnded) callbackAfter(); }, 400);
+  };
+  function speakNextPhrase() {
+    if (allDone || myToken !== activeSpeechToken || sessionAtStart !== currentGameSession || isGameEnded) { if (myToken === activeSpeechToken) RealAudio.setDucking(false); return; }
+    if (idx >= phrases.length) { finishAll(); return; }
+    const phrase = phrases[idx++];
+    const u = new SpeechSynthesisUtterance(phrase);
+    u.lang = (cfg.voice && cfg.voice.lang) ? cfg.voice.lang : "es-ES";
+    if (cfg.voice) u.voice = cfg.voice;
+    u.pitch = cfg.pitch; u.rate = cfg.rate; u.volume = 1.0;
+    let phraseFinished = false;
+    const onPhraseEnd = () => { if (phraseFinished) return; phraseFinished = true; if (idx < phrases.length) setTimeout(speakNextPhrase, 110); else finishAll(); };
+    u.onend = onPhraseEnd; u.onerror = onPhraseEnd;
+    setTimeout(onPhraseEnd, Math.max(2200, phrase.length * 90));
+    window.speechSynthesis.speak(u);
+  }
+  speakNextPhrase();
+}
+
+window.burstConfetti = function burstConfetti() {
+  const c = document.getElementById("confettiCanvas"), ctx = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const pieces = Array.from({ length: 85 }, () => ({
+    x: c.width / 2 + (Math.random() - 0.5) * 340, y: c.height / 2 + (Math.random() - 0.5) * 140,
+    vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.85) * 13, w: Math.random() * 10 + 5, h: Math.random() * 6 + 4,
+    rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25,
+    col: ["#f59e0b","#10b981","#38bdf8","#ec4899","#a855f7","#fde047"][Math.floor(Math.random() * 6)]
+  }));
+  let frame = 0;
+  function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.99; p.rot += p.vrot; });
+    if (frame++ < 75) requestAnimationFrame(step); else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  step();
+};
+
+// ============================================================================
+// FOTOGRAFÍAS REALES DE WIKIPEDIA / WIKIMEDIA COMMONS (36 ELEMENTOS)
+// Direct verified Wikimedia Commons URLs + automatic Wikipedia API fallback!
+// ============================================================================
+const WIKI_DIRECT_FILES = {
+  bombero: "Aircraft_Rescue_Firefighting_training.jpg",
+  maestra: "Afghan_students_learn_English.jpg",
+  policia: "HH_Polizeihauptmeister_MZ.jpg",
+  cocinero: "Cooks_050918_154402.jpg",
+  astronauta: "Bruce_McCandless_II_during_EVA_in_1984.jpg",
+  veterinaria: "Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg",
+  panadero: "Bakery_oven_bread,_2013.jpg",
+  agricultora: "Farmer_and_Tractor,_Oak_Glen_CA_9-2007_(6917732001).jpg",
+  musico: "Violinist_playing.jpg",
+  carpintero: "Carpenter_working_on_an_item_4.jpg",
+  piloto: "Pilot_in_F-35_cockpit.jpg",
+  peluquera: "Boy_meets_barber.JPG",
+  cartero: "Postie_on_motorbike_-_chadstone.jpg",
+  cientifica: "Researcher_looking_through_microscope.jpg",
+  electricista: "TVA_Linemen.jpg",
+  fontanero: "Plumber_at_work.jpg",
+  fotografa: "Photographer's_Camera_(Unsplash).jpg"
+};
+
+const WIKI_ARTICLE_TITLES = {
+  bombero: ["Bombero", "Firefighter"],
+  medica: ["Pediatrician", "Stethoscope", "Physician"],
+  maestra: ["Maestro", "Teacher"],
+  policia: ["Policía", "Police officer"],
+  cocinero: ["Cocinero", "Chef"],
+  astronauta: ["Astronauta", "Astronaut"],
+  veterinaria: ["Veterinario", "Veterinary medicine"],
+  panadero: ["Panadero", "Baker", "Bakery"],
+  agricultora: ["Agricultor", "Farmer", "Agriculture"],
+  pintora: ["Artista", "Oil painting", "Palette (painting)"],
+  musico: ["Violinist", "Músico", "Musician"],
+  carpintero: ["Carpintero", "Carpenter", "Woodworking"],
+  dentista: ["Dentistry", "Dentista", "Dentist"],
+  jardinera: ["Gardening", "Jardinero", "Gardener"],
+  piloto: ["Airline pilot", "Aircraft pilot", "Piloto de aviación"],
+  peluquera: ["Peluquería", "Hairdresser"],
+  cartero: ["Cartero", "Mail carrier"],
+  cientifica: ["Científico", "Scientist"],
+  enfermera: ["Enfermería", "Registered nurse", "Nurse"],
+  albanil: ["Bricklayer", "Construction worker"],
+  electricista: ["Electricista", "Electrician"],
+  fontanero: ["Fontanero", "Plumber"],
+  mecanico: ["Auto mechanic", "Mechanic", "Mecánico automotriz"],
+  fotografa: ["Fotógrafo", "Photographer", "Camera"],
+  bibliotecaria: ["Bibliotecario", "Librarian", "Library"],
+  pescador: ["Pescador", "Fisherman"],
+  pastora: ["Pastor", "Shepherd"],
+  socorrista: ["Lifeguard", "Socorrista"],
+  arquitecta: ["Architecture", "Architect", "Arquitecto"],
+  barrendero: ["Street sweeper", "Barrendero"],
+  manzana: ["Manzana", "Apple"],
+  pelota: ["Balón de fútbol", "Association football (ball)", "Ball"],
+  silla: ["Silla", "Chair"],
+  paraguas: ["Paraguas", "Umbrella"],
+  bicicleta: ["Bicicleta", "Bicycle"],
+  flor: ["Girasol", "Helianthus annuus", "Flower"]
+};
+
+const WIKI_PHOTO_CACHE = {};
+const BAD_PHOTO_RE = /\.svg|map|range|distribution|locator|status|goya|surgery|1880|engraving|etching|miniature|psalter|coat_of_arms|logo|stamp|coin|flag|wellcome/i;
+
+function applyPhotoToEl(imgId, src) {
+  const imgEl = document.getElementById(imgId);
+  if (!imgEl) return;
+  imgEl.src = src;
+  imgEl.style.display = "block";
+  const fb = document.getElementById(imgId + "-fallback");
+  if (fb) fb.style.display = "none";
+}
+
+async function fetchWikiFallbackPhoto(itemKey) {
+  const titles = WIKI_ARTICLE_TITLES[itemKey] || [itemKey];
+  for (const lang of ["en", "es"]) {
+    for (const title of titles) {
+      try {
+        const apiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(title)}&prop=pageimages&format=json&pithumbsize=600&origin=*`;
+        const resp = await fetch(apiUrl);
+        if (!resp.ok) continue;
+        const data = await resp.json();
+        const pages = data && data.query && data.query.pages;
+        if (!pages) continue;
+        const pageId = Object.keys(pages)[0];
+        const thumb = pages[pageId] && pages[pageId].thumbnail && pages[pageId].thumbnail.source;
+        if (thumb && !BAD_PHOTO_RE.test(thumb)) {
+          return thumb;
+        }
+      } catch (e) {}
+    }
+  }
+  return null;
+}
+
+async function loadRealWikiPhotoInto(imgId, itemKey) {
+  if (!document.getElementById(imgId)) return;
+  if (WIKI_PHOTO_CACHE[itemKey]) { applyPhotoToEl(imgId, WIKI_PHOTO_CACHE[itemKey]); return; }
+  if (WIKI_DIRECT_FILES[itemKey]) {
+    const directUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(WIKI_DIRECT_FILES[itemKey])}?width=600`;
+    WIKI_PHOTO_CACHE[itemKey] = directUrl;
+    applyPhotoToEl(imgId, directUrl);
+    return;
+  }
+  const apiUrl = await fetchWikiFallbackPhoto(itemKey);
+  if (apiUrl) { WIKI_PHOTO_CACHE[itemKey] = apiUrl; applyPhotoToEl(imgId, apiUrl); }
+}
+
+async function handleRealPhotoError(imgEl, uid, itemKey) {
+  if (!imgEl.dataset.retried) {
+    imgEl.dataset.retried = "1";
+    const apiUrl = await fetchWikiFallbackPhoto(itemKey);
+    if (apiUrl && apiUrl !== imgEl.src) {
+      WIKI_PHOTO_CACHE[itemKey] = apiUrl;
+      imgEl.src = apiUrl;
+      return;
+    }
+  }
+  imgEl.style.display = "none";
+  const fb = document.getElementById(uid + "-fallback");
+  if (fb) fb.style.display = "flex";
+}
+
+function createRealCardThumbHTML(itemKey) {
+  const uid = "real-card-" + itemKey + "-" + Math.floor(Math.random() * 1000000);
+  setTimeout(() => loadRealWikiPhotoInto(uid, itemKey), 15);
+  return `
+    <img id="${uid}" alt="${itemKey}" style="width:100%; height:100%; object-fit:contain; display:none;" onerror="handleRealPhotoError(this, '${uid}', '${itemKey}')">
+    <div id="${uid}-fallback" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+      ${getItemFallbackSVG(itemKey)}
+    </div>
+  `;
+}
+
+function createRealPhotoContainerHTML(itemKey, widthPx = 420, heightPx = 300) {
+  const uid = "real-photo-" + itemKey + "-" + Math.floor(Math.random() * 100000);
+  setTimeout(() => loadRealWikiPhotoInto(uid, itemKey), 15);
+  return `
+    <div style="width:min(92vw, ${widthPx}px); height:clamp(210px, 34dvh, ${heightPx}px); border-radius:24px; border:4px solid #fbbf24; overflow:hidden; box-shadow:0 0 26px rgba(245,158,11,0.42); background:#090d1e; position:relative; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:6px;">
+      <img id="${uid}" alt="${itemKey}" style="width:100%; height:100%; object-fit:contain; border-radius:16px; display:none;" onerror="handleRealPhotoError(this, '${uid}', '${itemKey}')">
+      <div id="${uid}-fallback" style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fde047; font-size:1rem; gap:8px;">
+        <div style="width:130px; height:130px;">${getItemFallbackSVG(itemKey)}</div>
+        <span>📸 Cargando fotografía real...</span>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// CATÁLOGO DE LOS 12 JUEGOS ADAPTADOS A PROFESIONES
+// ============================================================================
+const GAMES_INFO = [
+  { id: 1, title: "1. El Bombero al Rescate", sub: "8 rutas urbanas con camión, agua y sirena", key: "bombero", badge: "✨ REAL" },
+  { id: 2, title: "2. Comecocos del Cartero", sub: "4 barrios, cartas, túneles y Súper-Sello", key: "cartero", badge: "🔥 PAC-MAN" },
+  { id: 3, title: "3. Sumas y Restas del Piloto", sub: "Reunificado: elige +, −, mixtas y vuelo 360°", key: "piloto", badge: "➕➖ VISUAL" },
+  { id: 4, title: "4. Super Aventura: Astro y Chef", sub: "¡Tipo Mario/Sonic! Trampolines y estrellas", key: "astronauta", badge: "🚀 NUEVO" },
+  { id: 5, title: "5. Series Mágicas de Oficios", sub: "20 patrones visuales con fotos y sonidos", key: "cocinero" },
+  { id: 6, title: "6. Buscador en la Ciudad", sub: "22 misiones para encontrar 3 profesionales", key: "policia" },
+  { id: 7, title: "7. Gran Trivia de Profesiones", sub: "24 preguntas únicas sobre sus superpoderes", key: "medica" },
+  { id: 8, title: "8. Detective: El Intruso", sub: "24 retos para hallar qué NO es una profesión", key: "cientifica" },
+  { id: 9, title: "9. Taller de Sílabas", sub: "30 palabras de oficios con marimba y voz", key: "maestra" },
+  { id: 10, title: "10. Foto Real y Palabra", sub: "30 profesiones con fotos reales sin recortar", key: "veterinaria" },
+  { id: 11, title: "11. Museo Real y Sonidos", sub: "20 profesiones con foto, dato y sonido real", key: "musico", badge: "🎵 SONIDOS" },
+  { id: 12, title: "12. Memoria Real 3D", sub: "Parejas sin recortar con giro 3D y sonidos", key: "pintora", badge: "🃏 CONTAIN" }
+];
+
+function renderMainMenu() {
+  const grid = document.getElementById("main-grid"); if (!grid) return;
+  grid.innerHTML = "";
+  GAMES_INFO.forEach(g => {
+    const card = document.createElement("div");
+    card.className = "menu-card" + (g.badge ? " featured-card" : "");
+    card.onclick = () => {
+      RealAudio.init();
+      if (g.id === 11) { pendingGameId = 11; confirmStartGame(0); }
+      else promptTimeAndOpen(g.id);
+    };
+    card.innerHTML = `${g.badge ? `<span class="menu-badge">${g.badge}</span>` : ""}<div class="art-thumb">${createRealCardThumbHTML(g.key)}</div><h3>${g.title}</h3><p>${g.sub}</p>`;
+    grid.appendChild(card);
+  });
+}
+
+function stopActiveLoops() {
+  if (activeLoopId) { cancelAnimationFrame(activeLoopId); activeLoopId = null; }
+  if (gameTimerInterval) { clearInterval(gameTimerInterval); gameTimerInterval = null; }
+  if (typeof clearArcadeInputs === "function") clearArcadeInputs();
+}
+function goHome() {
+  currentGameSession++; isGameEnded = true; cancelAllSpeech(); stopActiveLoops(); window.isGamePaused = false;
+  document.getElementById("pause-modal").classList.remove("active");
+  document.getElementById("time-modal").classList.remove("active");
+  document.getElementById("gameover-modal").classList.remove("active");
+  document.getElementById("timer-box").classList.remove("active");
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-home").classList.add("active");
+}
+function togglePause() { window.isGamePaused = !window.isGamePaused; document.getElementById("pause-modal").classList.toggle("active", window.isGamePaused); }
+function promptTimeAndOpen(gameId) {
+  pendingGameId = gameId;
+  document.getElementById("time-modal-title").innerText = `⏱️ ${GAMES_INFO[gameId - 1].title}`;
+  document.getElementById("time-modal").classList.add("active");
+}
+function confirmStartGame(seconds) {
+  lastSelectedSeconds = seconds; currentGameSession++; isGameEnded = false; cancelAllSpeech();
+  document.getElementById("time-modal").classList.remove("active");
+  startAmbienceIfNotActive(); stopActiveLoops();
+  currentHitsInGame = 0; currentTotalInGame = 0;
+  if (seconds > 0) {
+    timeRemaining = seconds; document.getElementById("timer-box").classList.add("active"); updateTimerDisplay();
+    gameTimerInterval = setInterval(() => {
+      if (!window.isGamePaused) {
+        timeRemaining--; updateTimerDisplay();
+        if (timeRemaining <= 0) { clearInterval(gameTimerInterval); triggerGameOverModal("⏰ ¡TIEMPO TERMINADO!"); }
+      }
+    }, 1000);
+  } else document.getElementById("timer-box").classList.remove("active");
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-stage").classList.add("active");
+  [null, startGame1, startGame2, startGame3, startGame4, startGame5, startGame6, startGame7, startGame8, startGame9, startGame10, startGame11, startGame12][pendingGameId]();
+}
+function triggerGameOverModal(customTitle = "⏰ ¡TIEMPO TERMINADO!") {
+  if (isGameEnded) return; isGameEnded = true; currentGameSession++; cancelAllSpeech(); stopActiveLoops(); RealAudio.stopMusic();
+  const pct = currentTotalInGame > 0 ? Math.round((currentHitsInGame / currentTotalInGame) * 100) : 100;
+  document.getElementById("gameover-title").innerText = customTitle;
+  document.getElementById("gameover-stats").innerHTML = `<div style="font-size:1.15rem; color:#fde047; margin-bottom:6px; font-weight:700;">🏁 ¡Se acabó el juego!</div>🌟 ¡Enhorabuena, <strong>${activeStudent}</strong>!<br>🎯 Aciertos: ${currentHitsInGame} / ${currentTotalInGame}<br>📈 Porcentaje de éxito: <span style="color:#34d399; font-weight:800;">${pct}%</span>`;
+  const nextBtn = document.getElementById("gameover-roulette-btn");
+  if (nextBtn) nextBtn.style.display = startedFromRoulette ? "inline-flex" : "none";
+  document.getElementById("gameover-modal").classList.add("active");
+  setTimeout(() => {
+    if (!document.getElementById("gameover-modal").classList.contains("active")) return;
+    soundBell(); speakSequential(`¡Se acabó el juego! Enhorabuena ${activeStudent}, has acabado con un ${pct} por ciento de aciertos.`);
+  }, 900);
+}
+function updateTimerDisplay() {
+  document.getElementById("timer-label").innerText = `${String(Math.floor(timeRemaining / 60)).padStart(2, "0")}:${String(timeRemaining % 60).padStart(2, "0")}`;
+}
+function addExtraTime() { timeRemaining += 30; updateTimerDisplay(); RealAudio.playStepChime(3); }
+function showScores() {
+  stopActiveLoops();
+  document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-scores").classList.add("active");
+  if (typeof setEvalClassMode === "function") { evalClassMode = activeRouletteMode; selectedEvalStudent = null; renderEvaluationView(); }
+}
+function clearStats() {
+  const isAula = (typeof evalClassMode !== "undefined") ? (evalClassMode === "aula") : (activeRouletteMode === "aula");
+  if (confirm(`¿Poner a cero todos los resultados locales de "${isAula ? "Clase 5 Años B" : "Otra Clase (Personalizada)"}"?`)) {
+    if (isAula) { AULA_CLASS_LIST.forEach(n => { statsAula[n] = { turns: 0, hits: 0, total: 0, participated: false, byGame: {} }; }); localStorage.setItem("profesiones5_aula_stats_v1", JSON.stringify(statsAula)); }
+    else { customClassList.forEach(n => { statsCustom[n] = { turns: 0, hits: 0, total: 0, participated: false, byGame: {} }; }); localStorage.setItem("profesiones5_custom_stats_v1", JSON.stringify(statsCustom)); }
+    updateRemainingBadges(); if (typeof renderEvaluationView === "function") renderEvaluationView();
+  }
+}
+
+// ============================================================================
+// JUEGO 5: SERIES MÁGICAS DE OFICIOS (20 PATRONES SIN REPETIR)
+// ============================================================================
+const seriesDeck = new Deck([
+  { seq: ["bombero", "medica", "policia", "bombero", "medica"], ans: "policia", opts: ["policia", "bombero", "medica"] },
+  { seq: ["cocinero", "panadero", "agricultora", "cocinero", "panadero"], ans: "agricultora", opts: ["agricultora", "cocinero", "panadero"] },
+  { seq: ["astronauta", "astronauta", "piloto", "piloto", "astronauta"], ans: "astronauta", opts: ["astronauta", "piloto", "cartero"] },
+  { seq: ["pintora", "pintora", "musico", "pintora", "pintora"], ans: "musico", opts: ["musico", "pintora", "maestra"] },
+  { seq: ["maestra", "veterinaria", "maestra", "veterinaria", "maestra"], ans: "veterinaria", opts: ["veterinaria", "maestra", "dentista"] },
+  { seq: ["carpintero", "albanil", "carpintero", "albanil", "carpintero"], ans: "albanil", opts: ["albanil", "carpintero", "fontanero"] },
+  { seq: ["dentista", "medica", "enfermera", "dentista", "medica"], ans: "enfermera", opts: ["enfermera", "dentista", "medica"] },
+  { seq: ["jardinera", "agricultora", "jardinera", "agricultora", "jardinera"], ans: "agricultora", opts: ["agricultora", "jardinera", "pastora"] },
+  { seq: ["peluquera", "cartero", "peluquera", "cartero", "peluquera"], ans: "cartero", opts: ["cartero", "peluquera", "bombero"] },
+  { seq: ["cientifica", "astronauta", "cientifica", "astronauta", "cientifica"], ans: "astronauta", opts: ["astronauta", "cientifica", "piloto"] },
+  { seq: ["electricista", "fontanero", "mecanico", "electricista", "fontanero"], ans: "mecanico", opts: ["mecanico", "electricista", "fontanero"] },
+  { seq: ["fotografa", "pintora", "musico", "fotografa", "pintora"], ans: "musico", opts: ["musico", "fotografa", "pintora"] },
+  { seq: ["bibliotecaria", "maestra", "bibliotecaria", "maestra", "bibliotecaria"], ans: "maestra", opts: ["maestra", "bibliotecaria", "cartero"] },
+  { seq: ["pescador", "socorrista", "pescador", "socorrista", "pescador"], ans: "socorrista", opts: ["socorrista", "pescador", "piloto"] },
+  { seq: ["panadero", "panadero", "cocinero", "panadero", "panadero"], ans: "cocinero", opts: ["cocinero", "panadero", "jardinera"] },
+  { seq: ["arquitecta", "albanil", "carpintero", "arquitecta", "albanil"], ans: "carpintero", opts: ["carpintero", "arquitecta", "albanil"] },
+  { seq: ["pastora", "veterinaria", "pastora", "veterinaria", "pastora"], ans: "veterinaria", opts: ["veterinaria", "pastora", "agricultora"] },
+  { seq: ["barrendero", "jardinera", "policia", "barrendero", "jardinera"], ans: "policia", opts: ["policia", "barrendero", "jardinera"] },
+  { seq: ["bombero", "policia", "enfermera", "bombero", "policia"], ans: "enfermera", opts: ["enfermera", "bombero", "policia"] },
+  { seq: ["piloto", "cartero", "mecanico", "piloto", "cartero"], ans: "mecanico", opts: ["mecanico", "piloto", "cartero"] }
+]);
+
+function startGame5() {
+  const item = seriesDeck.next();
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🪢 5. Series Mágicas de Oficios</div>
+      <div style="display:flex; gap:8px;"><button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button><button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button></div>
+    </div>
+    <p style="font-size:1.2rem; color:#fde047; font-weight:700; margin-bottom:6px;">🏙️ ¡Mira el orden de las profesiones! ¿Cuál continúa la serie?</p>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; background:linear-gradient(180deg,rgba(14,165,233,0.22),rgba(30,58,138,0.45)); border:3px solid #38bdf8; border-radius:22px; padding:12px 16px; margin-bottom:10px;">
+      ${item.seq.map((k, idx) => `<div class="drawing-frame" style="width:106px; height:106px; margin-bottom:0; animation:popIn ${(0.18 + idx * 0.08).toFixed(2)}s ease-out;">${createRealCardThumbHTML(k)}</div>`).join("")}
+      <div id="series-target-slot" class="syl-slot" style="width:106px; height:106px; background:rgba(253,224,71,0.16); border-color:#fde047;">❓</div>
+    </div>
+    <div class="cards-row" id="series-opts" style="max-width:900px;"></div>
+  `;
+  speakSequential("Fíjate muy bien en el orden de las profesiones. ¿Cuál continúa la serie?");
+  const row = document.getElementById("series-opts"); let solved = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const c = document.createElement("div"); c.className = "animal-card";
+    c.innerHTML = `<div class="drawing-frame" style="width:138px; height:138px;">${createRealCardThumbHTML(k)}</div><div class="animal-name">${PROFESSIONS[k].name}</div>`;
+    c.onclick = () => {
+      if (solved) return;
+      if (k === item.ans) {
+        solved = true; c.classList.add("correct");
+        const slot = document.getElementById("series-target-slot");
+        if (slot) { slot.classList.add("filled"); slot.innerHTML = `<div style="width:100%;height:100%;overflow:hidden;border-radius:12px;padding:3px;">${createRealCardThumbHTML(k)}</div>`; }
+        recordResult(true); RealAudio.playProfessionSound(k); soundBell();
+        speakSequential(`¡Estupendo! Sigue ${PROFESSIONS[k].name}`, () => { if (document.getElementById("series-opts")) startGame5(); });
+      } else { recordResult(false); RealAudio.playSoftError(); c.classList.add("wrong"); setTimeout(() => c.classList.remove("wrong"), 450); }
+    };
+    row.appendChild(c);
+  });
+}
+
+// ============================================================================
+// JUEGO 6: BUSCADOR EN LA CIUDAD (22 MISIONES SIN REPETIR)
+// ============================================================================
+const huntMissionsDeck = new Deck([
+  { target: "bombero", title: "¡Encuentra 3 BOMBEROS!", fact: "¡Los bomberos apagan incendios y rescatan a personas y animales en peligro!" },
+  { target: "medica", title: "¡Encuentra 3 MÉDICAS!", fact: "¡Las médicas cuidan nuestra salud y nos ayudan a ponernos bien cuando estamos malitos!" },
+  { target: "maestra", title: "¡Encuentra 3 MAESTRAS!", fact: "¡Las maestras enseñan con cariño en el cole para que aprendamos jugando!" },
+  { target: "policia", title: "¡Encuentra 3 POLICÍAS!", fact: "¡La policía cuida las calles, ayuda a cruzar y protege a todos los vecinos!" },
+  { target: "cocinero", title: "¡Encuentra 3 COCINEROS!", fact: "¡Los cocineros preparan platos deliciosos y nutritivos cada día!" },
+  { target: "astronauta", title: "¡Encuentra 3 ASTRONAUTAS!", fact: "¡Los astronautas viajan en cohete al espacio para explorar planetas y estrellas!" },
+  { target: "veterinaria", title: "¡Encuentra 3 VETERINARIAS!", fact: "¡Las veterinarias cuidan y curan a perros, gatos y todo tipo de animales!" },
+  { target: "panadero", title: "¡Encuentra 3 PANADEROS!", fact: "¡Los panaderos hornean el pan calentito, bollos y empanadas cada mañana!" },
+  { target: "agricultora", title: "¡Encuentra 3 AGRICULTORAS!", fact: "¡Las agricultoras cultivan frutas, verduras y cereales en el campo!" },
+  { target: "pintora", title: "¡Encuentra 3 PINTORAS!", fact: "¡Las pintoras crean obras de arte llenas de luz y color con sus pinceles!" },
+  { target: "musico", title: "¡Encuentra 3 MÚSICOS!", fact: "¡Los músicos llenan el mundo de canciones alegres tocando instrumentos!" },
+  { target: "carpintero", title: "¡Encuentra 3 CARPINTEROS!", fact: "¡Los carpinteros fabrican muebles y puertas con madera, sierra y martillo!" },
+  { target: "dentista", title: "¡Encuentra 3 DENTISTAS!", fact: "¡Los dentistas cuidan nuestros dientes para mantener una sonrisa brillante!" },
+  { target: "jardinera", title: "¡Encuentra 3 JARDINERAS!", fact: "¡Las jardineras plantan y riegan flores para llenar los parques de vida!" },
+  { target: "piloto", title: "¡Encuentra 3 PILOTOS!", fact: "¡Los pilotos conducen grandes aviones a través de las nubes!" },
+  { target: "peluquera", title: "¡Encuentra 3 PELUQUERAS!", fact: "¡Las peluqueras nos cortan y peinan el pelo para ir muy guapos!" },
+  { target: "cartero", title: "¡Encuentra 3 CARTEROS!", fact: "¡Los carteros entregan cartas y paquetes en todas las casas del barrio!" },
+  { target: "cientifica", title: "¡Encuentra 3 CIENTÍFICAS!", fact: "¡Las científicas investigan en el laboratorio para descubrir grandes inventos!" },
+  { target: "enfermera", title: "¡Encuentra 3 ENFERMERAS!", fact: "¡Las enfermeras curan heridas, cuidan pacientes y ponen tiritas con cariño!" },
+  { target: "albanil", title: "¡Encuentra 3 ALBAÑILES!", fact: "¡Los albañiles construyen las casas, colegios y parques de nuestra ciudad!" },
+  { target: "mecanico", title: "¡Encuentra 3 MECÁNICOS!", fact: "¡Los mecánicos revisan y arreglan los coches para que circulen seguros!" },
+  { target: "fotografa", title: "¡Encuentra 3 FOTÓGRAFAS!", fact: "¡Las fotógrafas guardan recuerdos mágicos haciendo fotos con su cámara!" }
+]);
+
+function startGame6() {
+  const mission = huntMissionsDeck.next();
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🔎 6. Buscador en la Ciudad: ${mission.title}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="RealAudio.playProfessionSound('${mission.target}')">🎵 Sonido</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div id="hunt-fact-box" style="background:rgba(59,7,100,0.88); border:2px solid #a855f7; padding:8px 18px; border-radius:14px; font-size:1.12rem; color:#fde047; margin-bottom:8px; text-align:center;">
+      Toca donde esté: <strong>${PROFESSIONS[mission.target].name}</strong> — Estrellas: <span id="hunt-stars">☆☆☆</span>
+    </div>
+    <div class="cards-row" id="hunt-grid" style="grid-template-columns: repeat(4, 1fr);"></div>
+  `;
+  speakSequential(mission.title);
+  const profKeys = Object.keys(PROFESSIONS).filter(k => !["manzana","pelota","silla","paraguas","bicicleta","flor"].includes(k) && k !== mission.target);
+  const others = profKeys.sort(() => Math.random() - 0.5).slice(0, 5);
+  const pool = [mission.target, mission.target, mission.target, ...others].sort(() => Math.random() - 0.5);
+  let found = 0; const grid = document.getElementById("hunt-grid");
+  pool.forEach(k => {
+    const c = document.createElement("div"); c.className = "animal-card";
+    c.innerHTML = `<div class="drawing-frame" style="width:120px; height:120px;">${createRealCardThumbHTML(k)}</div><div class="animal-name" style="font-size:0.95rem;">${PROFESSIONS[k].name}</div>`;
+    c.onclick = () => {
+      if (c.dataset.done === "1") return;
+      if (k === mission.target) {
+        c.dataset.done = "1"; c.classList.add("correct"); c.style.opacity = "0.28"; found++; recordResult(true);
+        RealAudio.playStepChime(found);
+        const stEl = document.getElementById("hunt-stars"); if (stEl) stEl.innerText = "⭐".repeat(found) + "☆".repeat(3 - found);
+        if (found === 3) {
+          RealAudio.playProfessionSound(mission.target); soundBell();
+          document.getElementById("hunt-fact-box").innerText = `💡 DATO: ${mission.fact}`;
+          speakSequential(mission.fact, () => { if (document.getElementById("hunt-grid")) startGame6(); });
+        }
+      } else { recordResult(false); RealAudio.playSoftError(); c.classList.add("wrong"); setTimeout(() => c.classList.remove("wrong"), 400); }
+    };
+    grid.appendChild(c);
+  });
+}
+
+// ============================================================================
+// JUEGO 7: GRAN TRIVIA DE PROFESIONES (24 PREGUNTAS ÚNICAS)
+// ============================================================================
+const triviaDeck = new Deck([
+  { q: "¿Quién apaga los incendios con mangueras de agua y lleva un casco rojo?", ans: "bombero", opts: ["bombero", "panadero", "musico"], exp: "¡Exacto! El bombero apaga los incendios con valentía." },
+  { q: "¿Quién viaja en cohete hacia la Luna y las estrellas con un traje espacial?", ans: "astronauta", opts: ["astronauta", "piloto", "carpintero"], exp: "¡Genial! La astronauta explora el espacio." },
+  { q: "¿Quién cura a los perros, gatos y conejitos cuando están enfermos?", ans: "veterinaria", opts: ["veterinaria", "peluquera", "cartero"], exp: "¡Muy bien! La veterinaria es la doctora de los animales." },
+  { q: "¿Quién amasa harina de madrugada para hornear pan calentito cada mañana?", ans: "panadero", opts: ["panadero", "mecanico", "dentista"], exp: "¡Correcto! El panadero prepara pan y bollos deliciosos." },
+  { q: "¿Quién escucha nuestro corazón con un fonendoscopio en el hospital?", ans: "medica", opts: ["medica", "barrendero", "pintora"], exp: "¡Fantástico! La médica cuida nuestra salud." },
+  { q: "¿Quién nos enseña a leer cuentos, escribir y contar números en el colegio?", ans: "maestra", opts: ["maestra", "pescador", "albanil"], exp: "¡Estupendo! La maestra nos ayuda a aprender cada día." },
+  { q: "¿Quién nos protege en las calles y dirige el tráfico con un silbato?", ans: "policia", opts: ["policia", "cocinero", "jardinera"], exp: "¡Bien hecho! La policía cuida y ordena la ciudad." },
+  { q: "¿Quién prepara platos muy ricos en la cocina del restaurante con gorro blanco?", ans: "cocinero", opts: ["cocinero", "electricista", "fontanero"], exp: "¡Genial! El cocinero prepara comidas ricas y sanas." },
+  { q: "¿Quién trabaja en el campo con el tractor cosechando frutas y verduras?", ans: "agricultora", opts: ["agricultora", "fotografa", "piloto"], exp: "¡Exacto! La agricultora cultiva nuestros alimentos." },
+  { q: "¿Quién crea cuadros llenos de color usando pinceles, paleta y caballete?", ans: "pintora", opts: ["pintora", "cartero", "bombero"], exp: "¡Muy bien! La pintora llena el mundo de arte y colores." },
+  { q: "¿Quién toca el violín, el piano o la guitarra para hacer canciones bonitas?", ans: "musico", opts: ["musico", "albanil", "dentista"], exp: "¡Fantástico! El músico nos alegra con sus melodías." },
+  { q: "¿Quién trabaja la madera con sierra y martillo para hacer mesas y sillas?", ans: "carpintero", opts: ["carpintero", "enfermera", "bibliotecaria"], exp: "¡Correcto! El carpintero fabrica cosas geniales con madera." },
+  { q: "¿Quién revisa nuestros dientes para que tengamos una sonrisa sana y brillante?", ans: "dentista", opts: ["dentista", "pastora", "mecanico"], exp: "¡Excelente! El dentista cuida todos nuestros dientes." },
+  { q: "¿Quién planta flores y riega los parques para que estén siempre verdes?", ans: "jardinera", opts: ["jardinera", "piloto", "policia"], exp: "¡Muy bien! La jardinera cuida plantas y jardines." },
+  { q: "¿Quién pilota grandes aviones por encima de las nubes?", ans: "piloto", opts: ["piloto", "panadero", "pescador"], exp: "¡Genial! El piloto lleva a los pasajeros por el cielo." },
+  { q: "¿Quién nos corta y peina el cabello usando tijeras, peine y secador?", ans: "peluquera", opts: ["peluquera", "bombero", "electricista"], exp: "¡Exacto! La peluquera arregla nuestro pelo." },
+  { q: "¿Quién reparte cartas y paquetes por todos los buzones del barrio?", ans: "cartero", opts: ["cartero", "cocinero", "cientifica"], exp: "¡Muy bien! El cartero entrega nuestras cartas." },
+  { q: "¿Quién investiga en un laboratorio usando microscopios y probetas?", ans: "cientifica", opts: ["cientifica", "peluquera", "socorrista"], exp: "¡Fantástico! La científica hace experimentos e inventos." },
+  { q: "¿Quién construye casas y muros con ladrillos, cemento y casco de obra?", ans: "albanil", opts: ["albanil", "musico", "bibliotecaria"], exp: "¡Genial! El albañil levanta edificios y viviendas." },
+  { q: "¿Quién arregla los cables y enchufes para que funcione la luz?", ans: "electricista", opts: ["electricista", "pastora", "panadero"], exp: "¡Correcto! El electricista se encarga de la electricidad." },
+  { q: "¿Quién repara las tuberías y los grifos cuando gotea el agua?", ans: "fontanero", opts: ["fontanero", "fotografa", "maestra"], exp: "¡Exacto! El fontanero arregla grifos y cañerías." },
+  { q: "¿Quién repara las ruedas y el motor de los coches en el taller?", ans: "mecanico", opts: ["mecanico", "jardinera", "enfermera"], exp: "¡Estupendo! El mecánico deja los coches como nuevos." },
+  { q: "¿Quién vigila el mar y la piscina para ayudar a los bañistas?", ans: "socorrista", opts: ["socorrista", "carpintero", "arquitecta"], exp: "¡Muy bien! El socorrista cuida nuestra seguridad en el agua." },
+  { q: "¿Quién ordena cientos de cuentos y libros para que podamos leerlos?", ans: "bibliotecaria", opts: ["bibliotecaria", "pescador", "barrendero"], exp: "¡Genial! La bibliotecaria cuida todos los libros." }
+]);
+
+function startGame7() {
+  const item = triviaDeck.next();
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🏆 7. Gran Trivia de Profesiones</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-7" class="btn-pill btn-scores">🔊 Repetir</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <h3 style="font-size:1.5rem; color:#fde047; text-align:center; max-width:950px; margin:6px 0 10px;">${item.q}</h3>
+    <div class="cards-row" id="trivia-cards"></div>
+  `;
+  document.getElementById("btn-rep-7").onclick = () => speakSequential(item.q);
+  speakSequential(item.q);
+  const container = document.getElementById("trivia-cards"); let answered = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const card = document.createElement("div"); card.className = "animal-card";
+    card.innerHTML = `<div class="drawing-frame">${createRealCardThumbHTML(k)}</div><div class="animal-name">${PROFESSIONS[k].name}</div>`;
+    card.onclick = () => {
+      if (answered) return;
+      if (k === item.ans) { answered = true; card.classList.add("correct"); recordResult(true); RealAudio.playProfessionSound(k); soundBell(); speakSequential(item.exp, () => { if (document.getElementById("trivia-cards")) startGame7(); }); }
+      else { recordResult(false); RealAudio.playSoftError(); card.classList.add("wrong"); setTimeout(() => card.classList.remove("wrong"), 450); }
+    };
+    container.appendChild(card);
+  });
+}
+
+// ============================================================================
+// JUEGO 8: DETECTIVE — EL INTRUSO (24 RETOS SIN REPETIR)
+// ============================================================================
+const intrusoDeck = new Deck([
+  { q: "¿Cuál es el INTRUSO porque es una FRUTA y NO una profesión?", ans: "manzana", opts: ["bombero", "medica", "maestra", "manzana"], exp: "¡Muy bien! La manzana es una fruta, no una profesión." },
+  { q: "¿Cuál es el INTRUSO porque es un JUGUETE redondo y NO una profesión?", ans: "pelota", opts: ["policia", "pelota", "cocinero", "cartero"], exp: "¡Bien visto! La pelota es un juguete." },
+  { q: "¿Cuál es el INTRUSO porque es un MUEBLE y NO una profesión?", ans: "silla", opts: ["carpintero", "dentista", "silla", "piloto"], exp: "¡Exacto! La silla es un mueble que fabrica el carpintero." },
+  { q: "¿Cuál es el INTRUSO porque sirve para la lluvia y NO es una profesión?", ans: "paraguas", opts: ["paraguas", "veterinaria", "panadero", "jardinera"], exp: "¡Genial! El paraguas es un objeto." },
+  { q: "¿Cuál es el INTRUSO porque es un vehículo de pedales y NO una profesión?", ans: "bicicleta", opts: ["astronauta", "pintora", "musico", "bicicleta"], exp: "¡Excelente! La bicicleta es un medio de transporte." },
+  { q: "¿Cuál es el INTRUSO porque es una PLANTA y NO una profesión?", ans: "flor", opts: ["flor", "jardinera", "agricultora", "cientifica"], exp: "¡Fantástico! La flor es una planta del jardín." },
+  { q: "¿Cuál es el INTRUSO porque NO trabaja en un hospital ni cuidando la salud?", ans: "mecanico", opts: ["medica", "enfermera", "dentista", "mecanico"], exp: "¡Muy bien! El mecánico trabaja arreglando coches." },
+  { q: "¿Cuál es el INTRUSO porque NO trabaja cocinando ni preparando alimentos?", ans: "bombero", opts: ["cocinero", "panadero", "agricultora", "bombero"], exp: "¡Genial! El bombero apaga incendios." },
+  { q: "¿Cuál es el INTRUSO porque NO trabaja haciendo arte, pintura ni música?", ans: "fontanero", opts: ["pintora", "musico", "fotografa", "fontanero"], exp: "¡Exacto! El fontanero repara tuberías." },
+  { q: "¿Cuál es el INTRUSO porque viaja por el ESPACIO en cohete?", ans: "astronauta", opts: ["astronauta", "pescador", "jardinera", "panadero"], exp: "¡Muy bien! La astronauta trabaja fuera de la Tierra." },
+  { q: "¿Cuál es el INTRUSO porque es una FRUTA roja que se come?", ans: "manzana", opts: ["enfermera", "manzana", "albanil", "peluquera"], exp: "¡Estupendo! La manzana es un alimento." },
+  { q: "¿Cuál es el INTRUSO porque sirve para jugar al fútbol?", ans: "pelota", opts: ["pelota", "socorrista", "pastora", "bibliotecaria"], exp: "¡Correcto! La pelota es un juguete." },
+  { q: "¿Cuál es el INTRUSO porque NO construye ni arregla edificios?", ans: "peluquera", opts: ["albanil", "arquitecta", "electricista", "peluquera"], exp: "¡Bien visto! La peluquera trabaja con el cabello." },
+  { q: "¿Cuál es el INTRUSO porque trabaja cuidando ANIMALES?", ans: "veterinaria", opts: ["veterinaria", "piloto", "cartero", "musico"], exp: "¡Genial! La veterinaria cura animales." },
+  { q: "¿Cuál es el INTRUSO porque nos sentamos encima de ella?", ans: "silla", opts: ["electricista", "fontanero", "mecanico", "silla"], exp: "¡Exacto! La silla es un mueble." },
+  { q: "¿Cuál es el INTRUSO porque NO trabaja en la naturaleza con plantas o animales?", ans: "piloto", opts: ["agricultora", "jardinera", "pastora", "piloto"], exp: "¡Muy bien! El piloto trabaja volando en el cielo." },
+  { q: "¿Cuál es el INTRUSO porque nos protege de la lluvia?", ans: "paraguas", opts: ["maestra", "paraguas", "cientifica", "dentista"], exp: "¡Excelente! El paraguas es un objeto." },
+  { q: "¿Cuál es el INTRUSO porque tiene dos ruedas y pedales?", ans: "bicicleta", opts: ["cartero", "bicicleta", "bombero", "policia"], exp: "¡Genial! La bicicleta es un vehículo." },
+  { q: "¿Cuál es el INTRUSO porque nace de una semilla en la tierra?", ans: "flor", opts: ["cocinero", "panadero", "flor", "barrendero"], exp: "¡Correcto! La flor es una planta." },
+  { q: "¿Cuál es el INTRUSO porque vuela en avión por encima de las nubes?", ans: "piloto", opts: ["piloto", "pescador", "socorrista", "barrendero"], exp: "¡Estupendo! El piloto trabaja en el aire." },
+  { q: "¿Cuál es el INTRUSO porque apaga fuegos y usa mangueras?", ans: "bombero", opts: ["bombero", "bibliotecaria", "maestra", "pintora"], exp: "¡Muy bien! El bombero es un profesional de emergencias." },
+  { q: "¿Cuál es el INTRUSO porque trabaja en un laboratorio con microscopio?", ans: "cientifica", opts: ["cientifica", "panadero", "cocinero", "peluquera"], exp: "¡Exacto! La científica investiga en el laboratorio." },
+  { q: "¿Cuál es el INTRUSO porque entrega cartas en los buzones?", ans: "cartero", opts: ["cartero", "dentista", "medica", "enfermera"], exp: "¡Bien hecho! El cartero reparte correo." },
+  { q: "¿Cuál es el INTRUSO porque toca instrumentos musicales?", ans: "musico", opts: ["musico", "albanil", "carpintero", "fontanero"], exp: "¡Bravo! El músico hace canciones." }
+]);
+
+function startGame8() {
+  const item = intrusoDeck.next();
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🔍 8. El Detective: ¡Encuentra al Intruso!</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-8" class="btn-pill btn-scores">🔊 Repetir</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <h3 style="font-size:1.48rem; color:#fde047; text-align:center; margin-bottom:10px;">${item.q}</h3>
+    <div class="cards-row" id="intruso-cards"></div>
+  `;
+  document.getElementById("btn-rep-8").onclick = () => speakSequential(item.q);
+  speakSequential(item.q);
+  const row = document.getElementById("intruso-cards"); let solved = false;
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const card = document.createElement("div"); card.className = "animal-card";
+    card.innerHTML = `<div class="drawing-frame">${createRealCardThumbHTML(k)}</div><div class="animal-name">${PROFESSIONS[k].name}</div>`;
+    card.onclick = () => {
+      if (solved) return;
+      if (k === item.ans) { solved = true; card.classList.add("correct"); recordResult(true); soundBell(); speakSequential(item.exp, () => { if (document.getElementById("intruso-cards")) startGame8(); }); }
+      else { recordResult(false); RealAudio.playSoftError(); card.classList.add("wrong"); setTimeout(() => card.classList.remove("wrong"), 450); }
+    };
+    row.appendChild(card);
+  });
+}
+
+// ============================================================================
+// JUEGO 9: TALLER DE SÍLABAS (30 PALABRAS ÚNICAS DE PROFESIONES)
+// ============================================================================
+const sylDeck = new Deck([
+  { key: "bombero", syls: ["BOM", "BE", "RO"] },
+  { key: "medica", syls: ["MÉ", "DI", "CA"] },
+  { key: "maestra", syls: ["MA", "ES", "TRA"] },
+  { key: "policia", syls: ["PO", "LI", "CÍ", "A"] },
+  { key: "cocinero", syls: ["CO", "CI", "NE", "RO"] },
+  { key: "astronauta", syls: ["AS", "TRO", "NAU", "TA"] },
+  { key: "panadero", syls: ["PA", "NA", "DE", "RO"] },
+  { key: "pintora", syls: ["PIN", "TO", "RA"] },
+  { key: "musico", syls: ["MÚ", "SI", "CO"] },
+  { key: "carpintero", syls: ["CAR", "PIN", "TE", "RO"] },
+  { key: "dentista", syls: ["DEN", "TIS", "TA"] },
+  { key: "piloto", syls: ["PI", "LO", "TO"] },
+  { key: "cartero", syls: ["CAR", "TE", "RO"] },
+  { key: "enfermera", syls: ["EN", "FER", "ME", "RA"] },
+  { key: "albanil", syls: ["AL", "BA", "ÑIL"] },
+  { key: "fontanero", syls: ["FON", "TA", "NE", "RO"] },
+  { key: "mecanico", syls: ["ME", "CÁ", "NI", "CO"] },
+  { key: "pescador", syls: ["PES", "CA", "DOR"] },
+  { key: "pastora", syls: ["PAS", "TO", "RA"] },
+  { key: "barrendero", syls: ["BA", "RREN", "DE", "RO"] },
+  { key: "jardinera", syls: ["JAR", "DI", "NE", "RA"] },
+  { key: "peluquera", syls: ["PE", "LU", "QUE", "RA"] },
+  { key: "fotografa", syls: ["FO", "TÓ", "GRA", "FA"] },
+  { key: "socorrista", syls: ["SO", "CO", "RRIS", "TA"] },
+  { key: "arquitecta", syls: ["AR", "QUI", "TEC", "TA"] },
+  { key: "cientifica", syls: ["CIEN", "TÍ", "FI", "CA"] },
+  { key: "manzana", syls: ["MAN", "ZA", "NA"] },
+  { key: "pelota", syls: ["PE", "LO", "TA"] },
+  { key: "silla", syls: ["SI", "LLA"] },
+  { key: "paraguas", syls: ["PA", "RA", "GUAS"] }
+]);
+
+function startGame9() {
+  const item = sylDeck.next();
+  let stepIdx = 0, completedWord = false;
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">📝 9. Taller de Sílabas</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-rep-9" class="btn-pill btn-scores">🔊 Palabra</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div class="drawing-frame" style="width:185px; height:185px;">${createRealCardThumbHTML(item.key)}</div>
+    <p style="color:#bae6fd; font-weight:700; margin-top:2px; text-align:center;">${PROFESSIONS[item.key].clue}</p>
+    <div class="slots-wrap" id="syl-slots">${item.syls.map(() => `<div class="syl-slot">_</div>`).join("")}</div>
+    <div class="syls-wrap" id="syl-tiles"></div>
+  `;
+  document.getElementById("btn-rep-9").onclick = () => speakSequential(`Forma la palabra de ${PROFESSIONS[item.key].name}`);
+  speakSequential(`Forma la palabra de ${PROFESSIONS[item.key].name}`);
+  const slots = document.getElementById("syl-slots").children, tilesBox = document.getElementById("syl-tiles");
+  [...item.syls].sort(() => Math.random() - 0.5).forEach(s => {
+    const t = document.createElement("button"); t.className = "syl-tile"; t.innerText = s;
+    t.onclick = () => {
+      if (completedWord) return;
+      if (s === item.syls[stepIdx]) {
+        slots[stepIdx].innerText = s; slots[stepIdx].classList.add("filled"); t.style.visibility = "hidden";
+        RealAudio.playStepChime(stepIdx); stepIdx++;
+        if (stepIdx === item.syls.length) {
+          completedWord = true; recordResult(true); RealAudio.playProfessionSound(item.key); soundBell();
+          speakSequential(`${s.toLowerCase()}... ¡Muy bien! ${PROFESSIONS[item.key].name}`, () => { if (document.getElementById("syl-slots")) startGame9(); });
+        } else speakSequential(s.toLowerCase());
+      } else { recordResult(false); t.classList.remove("wrong"); void t.offsetWidth; t.classList.add("wrong"); RealAudio.playSoftError(); setTimeout(() => t.classList.remove("wrong"), 650); }
+    };
+    tilesBox.appendChild(t);
+  });
+}
+
+// ============================================================================
+// JUEGO 10: FOTO REAL Y PALABRA (30 PROFESIONES)
+// ============================================================================
+const readDeck = new Deck([
+  { ans: "bombero", opts: ["bombero", "policia", "cartero", "piloto"] },
+  { ans: "medica", opts: ["medica", "enfermera", "maestra", "dentista"] },
+  { ans: "maestra", opts: ["maestra", "bibliotecaria", "pintora", "medica"] },
+  { ans: "policia", opts: ["policia", "bombero", "socorrista", "piloto"] },
+  { ans: "cocinero", opts: ["cocinero", "panadero", "carpintero", "cartero"] },
+  { ans: "astronauta", opts: ["astronauta", "piloto", "cientifica", "albanil"] },
+  { ans: "veterinaria", opts: ["veterinaria", "medica", "pastora", "jardinera"] },
+  { ans: "panadero", opts: ["panadero", "cocinero", "peluquera", "pastora"] },
+  { ans: "agricultora", opts: ["agricultora", "jardinera", "pastora", "albanil"] },
+  { ans: "pintora", opts: ["pintora", "musico", "fotografa", "maestra"] },
+  { ans: "musico", opts: ["musico", "pintora", "cartero", "mecanico"] },
+  { ans: "carpintero", opts: ["carpintero", "albanil", "fontanero", "mecanico"] },
+  { ans: "dentista", opts: ["dentista", "medica", "enfermera", "veterinaria"] },
+  { ans: "jardinera", opts: ["jardinera", "agricultora", "barrendero", "pastora"] },
+  { ans: "piloto", opts: ["piloto", "astronauta", "policia", "cartero"] },
+  { ans: "peluquera", opts: ["peluquera", "pintora", "maestra", "enfermera"] },
+  { ans: "cartero", opts: ["cartero", "bombero", "policia", "piloto"] },
+  { ans: "cientifica", opts: ["cientifica", "astronauta", "medica", "arquitecta"] },
+  { ans: "enfermera", opts: ["enfermera", "medica", "dentista", "veterinaria"] },
+  { ans: "albanil", opts: ["albanil", "arquitecta", "carpintero", "electricista"] },
+  { ans: "electricista", opts: ["electricista", "fontanero", "mecanico", "albanil"] },
+  { ans: "fontanero", opts: ["fontanero", "electricista", "carpintero", "mecanico"] },
+  { ans: "mecanico", opts: ["mecanico", "electricista", "fontanero", "albanil"] },
+  { ans: "fotografa", opts: ["fotografa", "pintora", "musico", "bibliotecaria"] },
+  { ans: "bibliotecaria", opts: ["bibliotecaria", "maestra", "cientifica", "pintora"] },
+  { ans: "pescador", opts: ["pescador", "socorrista", "piloto", "pastora"] },
+  { ans: "pastora", opts: ["pastora", "veterinaria", "agricultora", "jardinera"] },
+  { ans: "socorrista", opts: ["socorrista", "bombero", "pescador", "policia"] },
+  { ans: "arquitecta", opts: ["arquitecta", "albanil", "pintora", "cientifica"] },
+  { ans: "barrendero", opts: ["barrendero", "jardinera", "cartero", "policia"] }
+]);
+
+function startGame10() {
+  const item = readDeck.next(), obj = PROFESSIONS[item.ans]; let locked = false;
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">📖 10. Asociación Foto Real y Palabra</div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-read-clue-10" class="btn-pill btn-scores">🔊 Leer Definición</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    ${createRealPhotoContainerHTML(item.ans, 420, 280)}
+    <p style="font-size:1.18rem; color:#fde047; font-weight:700; margin:6px 0 8px; text-align:center; max-width:940px;">${obj.clue}</p>
+    <div class="word-grid" id="read10-grid"></div>
+  `;
+  document.getElementById("btn-read-clue-10").onclick = () => speakSequential(`${obj.clue}. Toca su palabra.`);
+  setTimeout(() => { if (document.getElementById("read10-grid")) speakSequential(`${obj.clue}. Toca su palabra.`); }, 240);
+  const grid = document.getElementById("read10-grid");
+  [...item.opts].sort(() => Math.random() - 0.5).forEach(k => {
+    const w = PROFESSIONS[k].name, btn = document.createElement("button");
+    btn.className = "word-btn"; btn.innerHTML = `${w}<small>${w.toLowerCase()}</small>`;
+    btn.onclick = () => {
+      if (locked) return;
+      if (k === item.ans) {
+        locked = true; btn.classList.add("correct"); recordResult(true); RealAudio.playProfessionSound(item.ans); soundBell();
+        speakSequential(`¡Muy bien! Es ${w}`, () => { if (document.getElementById("read10-grid")) startGame10(); });
+      } else { recordResult(false); RealAudio.playSoftError(); btn.classList.add("wrong"); speakSequential(retryMessagesDeck.next()); setTimeout(() => btn.classList.remove("wrong"), 450); }
+    };
+    grid.appendChild(btn);
+  });
+}
+
+// ============================================================================
+// JUEGO 11: MUSEO REAL Y SONIDOS DE PROFESIONES (20 FICHAS)
+// ============================================================================
+const REAL_MUSEUM_ITEMS = [
+  { name: "BOMBERO / BOMBERA", key: "bombero", fact: "Los bomberos trabajan en equipo día y noche para apagar incendios, rescatar a personas y ayudar en cualquier emergencia usando su camión rojo con sirena y escalera." },
+  { name: "MÉDICA / MÉDICO", key: "medica", fact: "Los médicos y médicas escuchan nuestro corazón con el fonendoscopio y nos dan los cuidados necesarios para que crezcamos sanos y fuertes." },
+  { name: "MAESTRA / MAESTRO", key: "maestra", fact: "Las maestras y maestros nos acompañan en el cole para aprender a leer, contar, hacer amigos y descubrir el mundo jugando." },
+  { name: "POLICÍA", key: "policia", fact: "La policía ayuda a mantener la convivencia y la seguridad en la ciudad, ordena el tráfico y acude enseguida si alguien necesita ayuda." },
+  { name: "COCINERO / CHEF", key: "cocinero", fact: "Los cocineros y chefs combinan frutas, verduras y especias con mucho arte para preparar comidas ricas y saludables." },
+  { name: "ASTRONAUTA", key: "astronauta", fact: "Los astronautas entrenan mucho para viajar en cohetes espaciales y realizar experimentos científicos mientras flotan cerca de la Tierra." },
+  { name: "VETERINARIA / VETERINARIO", key: "veterinaria", fact: "Las veterinarias cuidan la salud de perros, gatos, conejos, aves y animales de granja, ayudándoles cuando están malitos." },
+  { name: "PANADERO / PANADERA", key: "panadero", fact: "Los panaderos se despiertan muy temprano para mezclar harina, agua y levadura y hornear pan crujiente para todo el barrio." },
+  { name: "AGRICULTORA / AGRICULTOR", key: "agricultora", fact: "Las agricultoras y agricultores cuidan la tierra, siembran semillas y recogen las frutas y verduras que comemos cada día." },
+  { name: "PINTORA / PINTOR", key: "pintora", fact: "Las pintoras expresan ideas y emociones usando pinceles, acuarelas, óleos y toda su imaginación sobre un lienzo." },
+  { name: "MÚSICO / MÚSICA", key: "musico", fact: "Los músicos tocan instrumentos como violines, pianos, flautas o guitarras para crear melodías alegres y relajantes." },
+  { name: "CARPINTERO / CARPINTERA", key: "carpintero", fact: "Los carpinteros miden, cortan y lijan madera con mucha precisión para construir sillas, mesas, juguetes y puertas." },
+  { name: "DENTISTA", key: "dentista", fact: "Los dentistas nos enseñan a cepillarnos bien los dientes y revisan nuestra boca para que tengamos siempre una sonrisa sana." },
+  { name: "JARDINERA / JARDINERO", key: "jardinera", fact: "Las jardineras plantan árboles y flores, podan setos y riegan los parques para que podamos disfrutar del aire limpio." },
+  { name: "PILOTO", key: "piloto", fact: "Los pilotos dirigen aviones con ayuda de la torre de control y vuelan por encima de las nubes conectando ciudades y países." },
+  { name: "PELUQUERA / PELUQUERO", key: "peluquera", fact: "Las peluqueras cuidan, cortan y peinan el cabello con tijeras y cepillos para que todos estemos cómodos y contentos." },
+  { name: "CARTERO / CARTERA", key: "cartero", fact: "Los carteros ordenan el correo por calles y reparten cartas, postales y paquetes en todos los buzones." },
+  { name: "CIENTÍFICA / CIENTÍFICO", key: "cientifica", fact: "Las científicas hacen preguntas curiosas y experimentos en el laboratorio para inventar medicinas y cuidar el planeta." },
+  { name: "FOTÓGRAFA / FOTÓGRAFO", key: "fotografa", fact: "Las fotógrafas buscan la mejor luz y encuadre para guardar recuerdos especiales con su cámara." },
+  { name: "SOCORRISTA", key: "socorrista", fact: "Los socorristas vigilan con mucha atención playas y piscinas para protegernos mientras nos bañamos." }
+];
+
+let museumQueue = [];
+const museumTotalCount = REAL_MUSEUM_ITEMS.length;
+function initMuseumSession() {
+  museumQueue = [...REAL_MUSEUM_ITEMS];
+  for (let i = museumQueue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [museumQueue[i], museumQueue[j]] = [museumQueue[j], museumQueue[i]]; }
+}
+function startGame11(isContinue = false) {
+  if (!isContinue || museumQueue.length === 0) {
+    if (isContinue && museumQueue.length === 0) { soundBell(); triggerGameOverModal("📸 ¡MUSEO REAL COMPLETADO!"); return; }
+    initMuseumSession();
+  }
+  const currentIdx = museumTotalCount - museumQueue.length + 1, item = museumQueue.pop();
+  const isLast = museumQueue.length === 0, pct = Math.round((currentIdx / museumTotalCount) * 100);
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">📸 11. Museo Real y Sonidos (${currentIdx} / ${museumTotalCount})</div>
+      <div style="display:flex; gap:8px;"><button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button><button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button></div>
+    </div>
+    <div style="width:100%; max-width:960px; height:8px; background:rgba(255,255,255,0.12); border-radius:99px; overflow:hidden; margin-bottom:8px;">
+      <div style="width:${pct}%; height:100%; background:linear-gradient(90deg,#38bdf8,#fbbf24); border-radius:99px; transition:width 0.4s;"></div>
+    </div>
+    <div style="display:flex; gap:25px; align-items:center; flex-wrap:wrap; justify-content:center; max-width:1050px; margin:auto;">
+      ${createRealPhotoContainerHTML(item.key, 460, 330)}
+      <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:12px; text-align:left;">
+        <h2 class="title-3d-sm" style="font-size:1.85rem;">${item.name}</h2>
+        <p style="font-size:1.15rem; color:#e2e8f0; line-height:1.5; background:rgba(255,255,255,0.06); padding:14px; border-radius:18px; border:2px solid rgba(56,189,248,0.35);">${item.fact}</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="btn-museum-call" class="btn-pill btn-music" style="font-size:1.05rem; padding:10px 20px;">🎵 Escuchar Sonido</button>
+          <button id="btn-museum-listen" class="btn-pill btn-scores" style="font-size:1.05rem; padding:10px 20px;">🔊 Escuchar Dato</button>
+          <button class="btn-pill btn-roulette" style="font-size:1.05rem; padding:10px 22px;" onclick="recordResult(true); soundBell(); startGame11(true);">${isLast ? "🏁 Finalizar Museo Real" : "✨ Siguiente Profesión"}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("btn-museum-call").onclick = () => RealAudio.playProfessionSound(item.key);
+  document.getElementById("btn-museum-listen").onclick = () => speakSequential(`${item.name}. ${item.fact}`);
+  RealAudio.playProfessionSound(item.key);
+  setTimeout(() => { if (document.getElementById("btn-museum-listen")) speakSequential(`Fotografía real de ${item.name}. ${item.fact}`); }, 550);
+}
+
+// ============================================================================
+// JUEGO 12: MEMORIA REAL 3D (PAREJAS CON object-fit: contain SIN RECORTES)
+// ============================================================================
+const MEMORY_POOL = [
+  "bombero", "medica", "maestra", "policia", "cocinero", "astronauta",
+  "veterinaria", "panadero", "agricultora", "pintora", "musico", "carpintero",
+  "dentista", "jardinera", "piloto", "peluquera", "cartero", "cientifica"
+];
+const memoryDeck = new Deck(MEMORY_POOL);
+
+function startGame12() {
+  stopActiveLoops();
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🃏 12. Memoria Real 3D de Profesiones — Elige Nivel</div>
+      <div style="display:flex; gap:8px;"><button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button><button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button></div>
+    </div>
+    <p style="font-size:1.25rem; color:#fde047; font-weight:700; text-align:center; margin-bottom:14px;">
+      🧠 ¡Encuentra las parejas de profesiones reales! Las fotos se muestran completas sin recortar:
+    </p>
+    <div style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:auto;">
+      <button class="btn-pill btn-scores" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(4)">🟢 Fácil (4 Parejas)</button>
+      <button class="btn-pill btn-pause" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(6)">🟡 Medio (6 Parejas)</button>
+      <button class="btn-pill btn-roulette" style="font-size:1.3rem; padding:16px 30px;" onclick="runMemoryBoard(8)">🔴 Experto (8 Parejas)</button>
+    </div>
+  `;
+  speakSequential("¡Memoria Real de Profesiones! Elige cuántas parejas quieres encontrar: cuatro, seis u ocho parejas.");
+}
+
+function runMemoryBoard(pairCount) {
+  const chosen = [];
+  while (chosen.length < pairCount) { const k = memoryDeck.next(); if (!chosen.includes(k)) chosen.push(k); }
+  const deck = [...chosen, ...chosen].sort(() => Math.random() - 0.5);
+  document.getElementById("stage-content").innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title title-3d-sm">🃏 12. Memoria Real 3D (${pairCount} Parejas)</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill btn-scores" onclick="startGame12()">⚙️ Nivel</button>
+        <button class="btn-pill btn-pause" onclick="togglePause()">⏸️ Pausa</button>
+        <button class="btn-pill btn-menu" onclick="goHome()">🏠 Menú</button>
+      </div>
+    </div>
+    <div id="mem-status" style="background:rgba(15,23,42,0.85); border:2px solid #38bdf8; padding:6px 18px; border-radius:14px; font-size:1.08rem; color:#fde047; margin-bottom:8px;">
+      ✨ Parejas encontradas: <strong id="mem-found">0</strong> / ${pairCount}
+    </div>
+    <div class="memory-grid" id="mem-grid" style="grid-template-columns: repeat(4, minmax(115px, 1fr));"></div>
+  `;
+  const grid = document.getElementById("mem-grid");
+  let first = null, second = null, lock = false, matchedPairs = 0;
+  deck.forEach(k => {
+    const card = document.createElement("div"); card.className = "mem-card"; card.dataset.key = k;
+    card.innerHTML = `<div class="mem-inner"><div class="mem-face mem-back">⭐</div><div class="mem-face mem-front"><div class="mem-img-wrap">${createRealCardThumbHTML(k)}</div><span>${PROFESSIONS[k].name}</span></div></div>`;
+    card.onclick = () => {
+      if (lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+      RealAudio.playCardFlip(); card.classList.add("flipped");
+      if (!first) { first = card; return; }
+      second = card; lock = true;
+      if (first.dataset.key === second.dataset.key) {
+        const key = first.dataset.key;
+        first.classList.add("matched"); second.classList.add("matched"); matchedPairs++; recordResult(true);
+        RealAudio.playProfessionSound(key); RealAudio.playStepChime(matchedPairs);
+        const fEl = document.getElementById("mem-found"); if (fEl) fEl.innerText = matchedPairs;
+        first = null; second = null; lock = false;
+        if (matchedPairs === pairCount) {
+          soundBell();
+          speakSequential("¡Enhorabuena! Has encontrado todas las parejas de profesiones reales. ¡Vamos con otra ronda nueva!", () => { if (document.getElementById("mem-grid")) runMemoryBoard(pairCount); });
+        } else speakSequential(`¡Pareja de ${PROFESSIONS[key].name}!`);
+      } else {
+        recordResult(false);
+        setTimeout(() => { RealAudio.playSoftError(); if (first) first.classList.remove("flipped"); if (second) second.classList.remove("flipped"); first = null; second = null; lock = false; }, 850);
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+
+// ============================================================================
+// PWA: INSTALACIÓN, PANTALLA COMPLETA SIN SCROLL, SERVICE WORKER Y SHORTCUTS
+// ============================================================================
+let deferredPWAPrompt = null;
+function isRunningStandalonePWA() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone === true;
+}
+function isIOSorIPadOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); deferredPWAPrompt = e;
+  const btn = document.getElementById("pwa-install-btn");
+  if (btn && !isRunningStandalonePWA()) btn.style.display = "inline-flex";
+});
+window.addEventListener("appinstalled", () => {
+  deferredPWAPrompt = null;
+  const btn = document.getElementById("pwa-install-btn"); if (btn) btn.style.display = "none";
+  const modal = document.getElementById("pwa-install-modal"); if (modal) modal.classList.remove("active");
+});
+function openPWAInstallModal() {
+  if (deferredPWAPrompt) { triggerNativePWAInstall(); return; }
+  const stepsEl = document.getElementById("pwa-install-steps");
+  const nativeBtn = document.getElementById("pwa-native-install-btn");
+  if (nativeBtn) nativeBtn.style.display = deferredPWAPrompt ? "inline-flex" : "none";
+  stepsEl.innerHTML = isIOSorIPadOS()
+    ? `<div><strong>📱 En iPad y iPhone (Safari):</strong></div><div>1️⃣ Toca el botón <strong>Compartir ⬆️</strong>.</div><div>2️⃣ Desliza y pulsa <strong>«Añadir a pantalla de inicio» ➕</strong>.</div><div>3️⃣ Pulsa <strong>«Añadir»</strong> arriba a la derecha.</div>`
+    : `<div><strong>🤖 En Android (Chrome / Edge):</strong></div><div>1️⃣ Toca los <strong>tres puntos ⋮</strong> arriba a la derecha.</div><div>2️⃣ Pulsa <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.</div><div style="margin-top:6px;"><strong>📱 En iPad / iPhone (Safari):</strong></div><div>1️⃣ Toca <strong>Compartir ⬆️</strong> → <strong>«Añadir a pantalla de inicio» ➕</strong>.</div>`;
+  document.getElementById("pwa-install-modal").classList.add("active");
+}
+async function triggerNativePWAInstall() {
+  if (!deferredPWAPrompt) return;
+  deferredPWAPrompt.prompt(); try { await deferredPWAPrompt.userChoice; } catch (e) {}
+  deferredPWAPrompt = null; const modal = document.getElementById("pwa-install-modal"); if (modal) modal.classList.remove("active");
+}
+function updateFloatingFsIcon() {
+  const btn = document.getElementById("floating-fs-btn"); if (!btn) return;
+  const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("theater-fullscreen"));
+  btn.innerText = isFull ? "✕" : "⛶";
+  btn.title = isFull ? "Salir de Pantalla Completa" : "Pantalla Completa";
+  btn.style.background = isFull ? "linear-gradient(135deg, rgba(239,68,68,0.92), rgba(220,38,38,0.95))" : "linear-gradient(135deg, rgba(14,165,233,0.92), rgba(37,99,235,0.95))";
+}
+function toggleFullScreenApp() {
+  const isTheater = document.body.classList.contains("theater-fullscreen");
+  const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (!isTheater && !isNative) {
+    document.body.classList.add("theater-fullscreen");
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else if (el.webkitRequestFullscreen) try { el.webkitRequestFullscreen(); } catch (e) {}
+  } else {
+    document.body.classList.remove("theater-fullscreen");
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) try { document.webkitExitFullscreen(); } catch (e) {}
+  }
+  updateFloatingFsIcon();
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("theater-fullscreen"); updateFloatingFsIcon(); });
+document.addEventListener("webkitfullscreenchange", () => { if (!document.webkitFullscreenElement) document.body.classList.remove("theater-fullscreen"); updateFloatingFsIcon(); });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).then(reg => { if (reg && reg.update) reg.update().catch(() => {}); }).catch(() => {});
+  });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); populateHumanVoiceSelector(); setTimeout(populateHumanVoiceSelector, 400); }
+  if (isRunningStandalonePWA()) { const instBtn = document.getElementById("pwa-install-btn"); if (instBtn) instBtn.style.display = "none"; }
+  updateRemainingBadges(); renderHomeCuriosity(); renderMainMenu();
+  const directGame = parseInt(new URLSearchParams(window.location.search).get("game"), 10);
+  if (directGame >= 1 && directGame <= 12) setTimeout(() => promptTimeAndOpen(directGame), 250);
+});
+</script>
+<script src="games-arcade.js"></script>
+<script src="evaluation.js"></script>
+</body>
+</html>
