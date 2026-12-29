@@ -10,6 +10,48 @@
 let activeKeyDownHandler = null;
 let activeKeyUpHandler = null;
 let heldKeys = new Set();
+let activeArcadeInstance = 0;
+
+window.addEventListener("blur", () => heldKeys.clear());
+
+function showLevelCompleteOverlay({ emoji, title, fact, scoreText, nextLabel, onNext }) {
+  window.isLevelCompletePause = true;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  const stage = document.getElementById("stage-content");
+  if (!stage) return;
+  const old = document.getElementById("level-complete-overlay");
+  if (old) old.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "level-complete-overlay";
+  overlay.style.cssText = "position:absolute; inset:0; z-index:40; background:rgba(5,12,30,0.84); backdrop-filter:blur(6px); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center; gap:12px; animation:popIn 0.28s ease-out;";
+  overlay.innerHTML = `
+    <div style="font-size:3rem; line-height:1;">${emoji}</div>
+    <h3 class="title-3d" style="font-size:clamp(1.6rem, 3vw, 2.3rem);">${title}</h3>
+    ${scoreText ? `<div style="font-size:1.15rem; color:#6ee7b7; font-weight:800;">${scoreText}</div>` : ""}
+    <div style="max-width:680px; background:rgba(30,58,138,0.82); border:2.5px solid #fde047; border-radius:18px; padding:12px 18px; font-size:1.08rem; color:#fef9c3; line-height:1.4;">
+      💡 <strong>¿Sabías qué?</strong> ${fact}
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+      <button id="lc-next-btn" class="btn-pill btn-pause" style="font-size:1.2rem; padding:13px 28px; box-shadow:0 6px 20px rgba(245,158,11,0.5);">➡️ ${nextLabel}</button>
+      <button id="lc-home-btn" class="btn-pill btn-menu" style="font-size:1.1rem; padding:12px 24px;">🏠 Menú</button>
+    </div>
+  `;
+  stage.appendChild(overlay);
+  const nextBtn = overlay.querySelector("#lc-next-btn");
+  const homeBtn = overlay.querySelector("#lc-home-btn");
+  if (nextBtn) nextBtn.onclick = () => {
+    window.isLevelCompletePause = false;
+    cancelAllSpeech();
+    overlay.remove();
+    if (onNext) onNext();
+  };
+  if (homeBtn) homeBtn.onclick = () => {
+    window.isLevelCompletePause = false;
+    overlay.remove();
+    goHome();
+  };
+}
 
 function clearArcadeInputs() {
   heldKeys.clear();
@@ -203,8 +245,11 @@ const fireFactsDeck = new Deck([
 ]);
 
 function startGame1(isNextRoute = false) {
-  stopActiveLoops();
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
+  const loopToken = ++activeArcadeInstance;
   const route = fireRoutesDeck.next();
   const box = document.getElementById("stage-content");
   box.innerHTML = `
@@ -259,14 +304,12 @@ function startGame1(isNextRoute = false) {
     truck.targetY = Math.max(36, Math.min(canvas.height - 36, ((cy - rect.top) / rect.height) * canvas.height));
   };
   canvas.addEventListener("pointerdown", setPointerTarget);
-  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1) setPointerTarget(e); });
-  canvas.addEventListener("touchstart", setPointerTarget, { passive: false });
-  canvas.addEventListener("touchmove", setPointerTarget, { passive: false });
+  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1 || e.pointerType === "touch") setPointerTarget(e); });
 
   let routeCleared = false, elapsed = 0, lastTs = performance.now(), shakeTimer = 0;
 
   function loopFire(now) {
-    if (!document.getElementById("fireCanvas")) return;
+    if (loopToken !== activeArcadeInstance || !document.getElementById("fireCanvas")) return;
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
@@ -344,9 +387,15 @@ function startGame1(isNextRoute = false) {
               routeCleared = true;
               soundBell();
               const fact = fireFactsDeck.next();
-              document.getElementById("fire-mission-box").innerText = `💡 CURIOSIDAD DEL BOMBERO: ${fact}`;
-              speakSequential(`¡Bravo, fuego apagado! ${fact} ¡Vamos a otra calle!`, () => {
-                if (document.getElementById("fireCanvas")) startGame1(true);
+              const mb = document.getElementById("fire-mission-box");
+              if (mb) mb.innerText = `💡 CURIOSIDAD DEL BOMBERO: ${fact}`;
+              speakSequential(`¡Bravo, fuego apagado! ${fact} Pulsa el botón cuando quieras ir a otra calle.`);
+              showLevelCompleteOverlay({
+                emoji: "🚒",
+                title: "¡Fuego apagado!",
+                fact,
+                nextLabel: "¡Siguiente Calle!",
+                onNext: () => startGame1(true)
               });
             }
           }
@@ -415,11 +464,11 @@ const POSTMAN_MAZES = [
   [
     "#####################",
     "#P....#...F...#....P#",
-    "#.##.##.#####.##.##.#",
+    "#.##....#####....##.#",
     "#F......# C #......F#",
     " .#####.#   #.#####. ",
     "#.....#.......#.....#",
-    "#.##.###.###.###.##.#",
+    "#.##..##.###.##..##.#",
     "#F..S.....F.....C..F#",
     "#####################"
   ],
@@ -447,8 +496,11 @@ const MAIL_PALETTES = [
 ];
 
 function startGame2(isNextStage = false) {
-  stopActiveLoops();
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
+  const loopToken = ++activeArcadeInstance;
 
   const mazeIdx = mazeDeck2.next();
   const rawMaze = POSTMAN_MAZES[mazeIdx];
@@ -536,7 +588,7 @@ function startGame2(isNextStage = false) {
 
   function isWallTile(col, row) {
     if (row < 0 || row >= ROWS) return true;
-    if (col < 0 || col >= COLS) return false;
+    if (col < 0 || col >= COLS) return row !== 4;
     return walls[row][col];
   }
   function canMoveDir(x, y, dx, dy) {
@@ -552,9 +604,7 @@ function startGame2(isNextStage = false) {
     pointerTarget = { x: ((cx - rect.left) / rect.width) * W, y: ((cy - rect.top) / rect.height) * H };
   };
   canvas.addEventListener("pointerdown", setDirFromPointer);
-  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1) setDirFromPointer(e); });
-  canvas.addEventListener("touchstart", setDirFromPointer, { passive: false });
-  canvas.addEventListener("touchmove", setDirFromPointer, { passive: false });
+  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1 || e.pointerType === "touch") setDirFromPointer(e); });
 
   bindArcadeKeys((k) => {
     pointerTarget = null;
@@ -577,6 +627,17 @@ function startGame2(isNextStage = false) {
 
   function moveEntityInMaze(ent, dt, spd, chooseDirFn) {
     const col = Math.floor(ent.x / TILE), row = Math.floor(ent.y / TILE);
+    const inTunnel = col < 0 || col >= COLS;
+    if (inTunnel) {
+      ent.dirY = 0;
+      ent.y = 4 * TILE + TILE / 2;
+      if (ent.dirX === 0) ent.dirX = col < 0 ? -1 : 1;
+      ent.x += ent.dirX * spd * dt;
+      if (ent.x < -TILE * 0.35) ent.x = W + TILE * 0.3;
+      if (ent.x > W + TILE * 0.35) ent.x = -TILE * 0.3;
+      ent.angle = Math.atan2(ent.dirY, ent.dirX);
+      return;
+    }
     const centerX = col * TILE + TILE / 2, centerY = row * TILE + TILE / 2;
     const distToCenter = Math.hypot(ent.x - centerX, ent.y - centerY);
     if (chooseDirFn && ent.wantX !== undefined && ent.wantX === -ent.dirX && ent.wantY === -ent.dirY && (ent.wantX !== 0 || ent.wantY !== 0)) {
@@ -595,7 +656,7 @@ function startGame2(isNextStage = false) {
   }
 
   function loopPac(now) {
-    if (!document.getElementById("postCanvas")) return;
+    if (loopToken !== activeArcadeInstance || !document.getElementById("postCanvas")) return;
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
@@ -620,6 +681,7 @@ function startGame2(isNextStage = false) {
             const secondary = Math.abs(dx) >= Math.abs(dy) ? vert : horiz;
             if (canMoveDir(player.x, player.y, primary.dx, primary.dy)) { player.wantX = primary.dx; player.wantY = primary.dy; }
             else if (canMoveDir(player.x, player.y, secondary.dx, secondary.dy)) { player.wantX = secondary.dx; player.wantY = secondary.dy; }
+            else { player.wantX = primary.dx; player.wantY = primary.dy; }
           }
         }
 
@@ -648,6 +710,7 @@ function startGame2(isNextStage = false) {
         });
 
         letters.forEach(lt => {
+          if (roundOver) return;
           if (!lt.eaten && Math.hypot(lt.x - player.x, lt.y - player.y) < 28) {
             lt.eaten = true; pacScore += 25; recordResult(true);
             RealAudio.playNectarSip();
@@ -659,8 +722,14 @@ function startGame2(isNextStage = false) {
               const fact = postmanFactsDeck.next();
               const mEl = document.getElementById("post-mission");
               if (mEl) mEl.innerText = `📮 CURIOSIDAD DEL CARTERO: ${fact}`;
-              speakSequential(`¡Fantástico! Has recogido todas las cartas. ${fact} ¡Vamos a otro barrio!`, () => {
-                if (document.getElementById("postCanvas")) startGame2(true);
+              speakSequential(`¡Fantástico! Has recogido todas las cartas. ${fact} Pulsa el botón cuando quieras ir a otro barrio.`);
+              showLevelCompleteOverlay({
+                emoji: "📮",
+                title: "¡Barrio Completado!",
+                fact,
+                scoreText: `⭐ Puntos: ${pacScore}`,
+                nextLabel: "¡Siguiente Barrio!",
+                onNext: () => startGame2(true)
               });
             }
           }
@@ -704,7 +773,15 @@ function startGame2(isNextStage = false) {
                 roundOver = true;
                 triggerGameOverModal("🌧️ ¡TE ATRAPÓ LA NUBE!");
               } else {
-                invulnTimer = 2.4; player.x = startPos.x; player.y = startPos.y; pointerTarget = null;
+                invulnTimer = 2.4;
+                player.x = startPos.x; player.y = startPos.y;
+                player.dirX = 1; player.dirY = 0; player.wantX = 1; player.wantY = 0;
+                pointerTarget = null;
+                chasers.forEach(c => {
+                  if (Math.hypot(c.x - startPos.x, c.y - startPos.y) < 150) {
+                    c.x = c.homeX; c.y = c.homeY; c.respawnTimer = 1.4;
+                  }
+                });
                 particles.addPopup(player.x, player.y - 22, "¡Cuidado! ❤️", "#fca5a5");
                 speakSequential("¡Uy, casi! Todavía tienes vidas, sigue recogiendo cartas.");
               }
@@ -806,7 +883,9 @@ const pilotFactsDeck = new Deck([
 const VISUAL_COUNTERS = ["🥖", "🍎", "📚", "💌", "⭐"];
 
 function startGame3() {
-  stopActiveLoops();
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
   mathDoneCount = 0;
   renderMathSetupScreen();
@@ -815,6 +894,9 @@ function startGame3() {
 }
 
 function renderMathSetupScreen() {
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  clearArcadeInputs();
   const box = document.getElementById("stage-content");
   const pill = (active) => active
     ? "box-shadow: 0 0 0 4px #fde047, 0 8px 20px rgba(0,0,0,0.4); transform:scale(1.05);"
@@ -864,8 +946,11 @@ function pickNextMathProblem() {
 }
 
 function runUnifiedMathRound() {
-  stopActiveLoops();
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
+  const loopToken = ++activeArcadeInstance;
   const prob = pickNextMathProblem();
   const isAdd = prob.op === "+";
   const a = prob.a, b = prob.b, ans = isAdd ? (a + b) : (a - b);
@@ -986,12 +1071,10 @@ function runUnifiedMathRound() {
     }
   };
   canvas.addEventListener("pointerdown", (e) => handleTouch(e, true));
-  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1) handleTouch(e, false); });
-  canvas.addEventListener("touchstart", (e) => handleTouch(e, true), { passive: false });
-  canvas.addEventListener("touchmove", (e) => handleTouch(e, false), { passive: false });
+  canvas.addEventListener("pointermove", (e) => { if (e.buttons === 1 || e.pointerType === "touch") handleTouch(e, false); });
 
   function loopMath(now) {
-    if (!document.getElementById("pilotCanvas")) return;
+    if (loopToken !== activeArcadeInstance || !document.getElementById("pilotCanvas")) return;
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
     if (!isGamePaused) {
@@ -1122,7 +1205,9 @@ const platformerFactsDeck = new Deck([
 ]);
 
 function startGame4() {
-  stopActiveLoops();
+  window.isLevelCompletePause = false;
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
   const box = document.getElementById("stage-content");
   box.innerHTML = `
@@ -1154,9 +1239,12 @@ function startGame4() {
 }
 
 function launchPlatformer(hero, isNextLevel = false) {
+  window.isLevelCompletePause = false;
   platformerHero = hero || platformerHero;
-  stopActiveLoops();
+  if (typeof stopAnimationLoop === "function") stopAnimationLoop();
+  else stopActiveLoops();
   clearArcadeInputs();
+  const loopToken = ++activeArcadeInstance;
 
   const lvlIdx = platformerLevelDeck.next();
   const lvl = PLATFORMER_LEVELS[lvlIdx];
@@ -1267,7 +1355,7 @@ function launchPlatformer(hero, isNextLevel = false) {
   let elapsed = 0, lastTs = performance.now();
 
   function loopPlat(now) {
-    if (!document.getElementById("platCanvas")) return;
+    if (loopToken !== activeArcadeInstance || !document.getElementById("platCanvas")) return;
     const dt = Math.min(0.045, (now - lastTs) / 1000);
     lastTs = now;
 
@@ -1379,8 +1467,14 @@ function launchPlatformer(hero, isNextLevel = false) {
           const fact = platformerFactsDeck.next();
           const msgEl = document.getElementById("plat-msg");
           if (msgEl) msgEl.innerText = `🏆 ¡META ALCANZADA! ${fact}`;
-          speakSequential(`¡Bravo, llegaste a la copa! ${fact} ¡Vamos al siguiente mundo!`, () => {
-            if (document.getElementById("platCanvas")) launchPlatformer(platformerHero, true);
+          speakSequential(`¡Bravo, llegaste a la copa! ${fact} Pulsa el botón cuando quieras ir al siguiente mundo.`);
+          showLevelCompleteOverlay({
+            emoji: isAstro ? "🚀" : "👨‍🍳",
+            title: "¡Mundo Completado!",
+            fact,
+            scoreText: `⭐ Puntos: ${score}`,
+            nextLabel: "¡Siguiente Mundo!",
+            onNext: () => launchPlatformer(platformerHero, true)
           });
         }
 

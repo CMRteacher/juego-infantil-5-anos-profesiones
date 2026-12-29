@@ -107,7 +107,7 @@
   .top-left { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
   .student-card {
     display: flex; align-items: center; gap: 9px; background: rgba(255,255,255,0.1);
-    border: 2px solid #fbbf24; padding: 4px 12px; border-radius: 18px; cursor: pointer;
+    border: 2px solid #fbbf24; padding: 5px 12px; border-radius: 18px; cursor: pointer;
     transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
   }
   .student-card:hover { transform: scale(1.03); background: rgba(255,255,255,0.18); box-shadow: 0 0 18px rgba(251,191,36,0.45); }
@@ -115,7 +115,7 @@
     background: linear-gradient(135deg, #fde047, #f59e0b); color: #0f172a;
     font-weight: 800; font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; margin-right: 4px;
   }
-  .student-info h1 { font-size: 0.88rem; color: #fff; margin-top: 1px; white-space: nowrap; }
+  .student-info h1 { font-size: 0.88rem; color: #fff; margin-top: 2px; line-height: 1.25; white-space: nowrap; }
   .top-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
 
   /* Responsive fit for iPad (portrait & landscape): ZERO right-edge clipping */
@@ -375,7 +375,7 @@
     .eval-print-sheet small { color: #334155 !important; }
   }
 
-  footer.ig-footer { width: 100%; background: rgba(10,22,52,0.92); backdrop-filter: blur(12px); border-top: 3px solid #fbbf24; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: auto; }
+  footer.ig-footer { width: 100%; background: rgba(10,22,52,0.92); backdrop-filter: blur(12px); border-top: 3px solid #fbbf24; padding: 12px 64px 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: auto; }
   .ig-link-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff; font-weight: 700; font-size: 0.95rem; padding: 8px 18px; border-radius: 99px; background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: 2px solid #fef08a; box-shadow: 0 5px 18px rgba(220,39,67,0.4); transition: transform 0.18s, filter 0.18s; }
   .ig-link-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.08); }
   .ig-link-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
@@ -819,6 +819,7 @@ function updateRemainingBadges() {
 
 let activeStudent = "5 Años B";
 window.isGamePaused = false;
+window.isLevelCompletePause = false;
 let pendingGameId = 1, lastSelectedSeconds = 60, activeLoopId = null;
 let gameTimerInterval = null, timeRemaining = 0, currentHitsInGame = 0, currentTotalInGame = 0;
 
@@ -1301,13 +1302,17 @@ function renderMainMenu() {
   });
 }
 
-function stopActiveLoops() {
+function stopAnimationLoop() {
   if (activeLoopId) { cancelAnimationFrame(activeLoopId); activeLoopId = null; }
-  if (gameTimerInterval) { clearInterval(gameTimerInterval); gameTimerInterval = null; }
   if (typeof clearArcadeInputs === "function") clearArcadeInputs();
 }
+function stopActiveLoops() {
+  stopAnimationLoop();
+  if (gameTimerInterval) { clearInterval(gameTimerInterval); gameTimerInterval = null; }
+  window.isLevelCompletePause = false;
+}
 function goHome() {
-  currentGameSession++; isGameEnded = true; cancelAllSpeech(); stopActiveLoops(); window.isGamePaused = false;
+  currentGameSession++; isGameEnded = true; cancelAllSpeech(); stopActiveLoops(); window.isGamePaused = false; window.isLevelCompletePause = false;
   document.getElementById("pause-modal").classList.remove("active");
   document.getElementById("time-modal").classList.remove("active");
   document.getElementById("gameover-modal").classList.remove("active");
@@ -1322,14 +1327,14 @@ function promptTimeAndOpen(gameId) {
   document.getElementById("time-modal").classList.add("active");
 }
 function confirmStartGame(seconds) {
-  lastSelectedSeconds = seconds; currentGameSession++; isGameEnded = false; cancelAllSpeech();
+  lastSelectedSeconds = seconds; currentGameSession++; isGameEnded = false; window.isLevelCompletePause = false; cancelAllSpeech();
   document.getElementById("time-modal").classList.remove("active");
   startAmbienceIfNotActive(); stopActiveLoops();
   currentHitsInGame = 0; currentTotalInGame = 0;
   if (seconds > 0) {
     timeRemaining = seconds; document.getElementById("timer-box").classList.add("active"); updateTimerDisplay();
     gameTimerInterval = setInterval(() => {
-      if (!window.isGamePaused) {
+      if (!window.isGamePaused && !window.isLevelCompletePause) {
         timeRemaining--; updateTimerDisplay();
         if (timeRemaining <= 0) { clearInterval(gameTimerInterval); triggerGameOverModal("⏰ ¡TIEMPO TERMINADO!"); }
       }
@@ -1340,7 +1345,7 @@ function confirmStartGame(seconds) {
   [null, startGame1, startGame2, startGame3, startGame4, startGame5, startGame6, startGame7, startGame8, startGame9, startGame10, startGame11, startGame12][pendingGameId]();
 }
 function triggerGameOverModal(customTitle = "⏰ ¡TIEMPO TERMINADO!") {
-  if (isGameEnded) return; isGameEnded = true; currentGameSession++; cancelAllSpeech(); stopActiveLoops(); RealAudio.stopMusic();
+  if (isGameEnded) return; isGameEnded = true; window.isLevelCompletePause = false; currentGameSession++; cancelAllSpeech(); stopActiveLoops(); RealAudio.stopMusic();
   const pct = currentTotalInGame > 0 ? Math.round((currentHitsInGame / currentTotalInGame) * 100) : 100;
   document.getElementById("gameover-title").innerText = customTitle;
   document.getElementById("gameover-stats").innerHTML = `<div style="font-size:1.15rem; color:#fde047; margin-bottom:6px; font-weight:700;">🏁 ¡Se acabó el juego!</div>🌟 ¡Enhorabuena, <strong>${activeStudent}</strong>!<br>🎯 Aciertos: ${currentHitsInGame} / ${currentTotalInGame}<br>📈 Porcentaje de éxito: <span style="color:#34d399; font-weight:800;">${pct}%</span>`;

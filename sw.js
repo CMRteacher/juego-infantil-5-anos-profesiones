@@ -4,7 +4,7 @@
 // para fotografías reales de profesiones, MP3 y fuentes (iPad, iPhone, Android)
 // ============================================================================
 
-const APP_CACHE = 'profesiones5-app-v1';
+const APP_CACHE = 'profesiones5-app-v2';
 const MEDIA_CACHE = 'profesiones5-media-v1';
 
 const APP_SHELL_ASSETS = [
